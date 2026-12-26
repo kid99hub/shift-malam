@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Shift Malam — Rumah Ambulans</title>
-<!-- shift-malam-game-penuh-jsp-rumah-ambulans-v3-hud-jsp -->
+<!-- shift-malam-game-penuh-jsp-rumah-ambulans-v4-bel-langka -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#050607">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -206,12 +206,12 @@ function maybeLens(){
   const a=active.get(cam);
   if(a&&a.sosok&&a.mode===(nv?"nv":"biasa")&&recorded>=1&&lensCount<2&&Math.random()<.45)lensScare();
 }
-function switchCam(c){if(!playing)return;cam=c;wake();snd("bel",.12);render();maybeLens();tutAdvance('cam')}
+function switchCam(c){if(!playing)return;cam=c;wake();render();maybeLens();tutAdvance('cam')}
 const dots=document.getElementById('dots');
 CAMS.forEach(()=>{dots.appendChild(document.createElement('i'))});
 document.getElementById('prevbtn').onclick=()=>switchCam((cam+5)%6);
 document.getElementById('nextbtn').onclick=()=>switchCam((cam+1)%6);
-document.getElementById('nvbtn').onclick=()=>{if(!playing)return;nv=!nv;feed.classList.toggle('nv',nv);document.getElementById('nvbtn').classList.toggle('on',nv);snd("bel",.18);wake();render();maybeLens();tutAdvance('nv')};
+document.getElementById('nvbtn').onclick=()=>{if(!playing)return;nv=!nv;feed.classList.toggle('nv',nv);document.getElementById('nvbtn').classList.toggle('on',nv);wake();render();maybeLens();tutAdvance('nv')};
 let touchX=null;
 document.getElementById('feedwrap').addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;wake()},{passive:true});
 document.getElementById('feedwrap').addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;
@@ -248,7 +248,7 @@ function report(){
   if(!playing)return;wake();
   const a=active.get(cam);
   if(a&&a.mode===(nv?"nv":"biasa")){
-    clearTimeout(a.expire);active.delete(cam);recorded++;snd("bel",.5);hud();render();tutAdvance('lapor');
+    clearTimeout(a.expire);active.delete(cam);recorded++;snd("bel",.35);setTimeout(()=>{if(audio.bel)audio.bel.pause()},900);hud();render();tutAdvance('lapor');
   }else{wrong++;snd("ketukan",1);hud();if(wrong>=3)fail("Dia tahu kamu panik.")}
 }
 let holdT=null,holdStart=0;
@@ -330,8 +330,8 @@ function start(withTut){
   tutStep=withTut?0:-1;tutShow();
   later(spawn,18000+Math.random()*8000); // baseline membosankan dulu
   (function amb(){if(!playing)return;
-    if(Math.random()<.7)snd(["ketukan","derit","tetesan","tokek","cicak","motor"][Math.floor(Math.random()*6)],.45);
-    later(amb,9000+Math.random()*14000)})();
+    if(Math.random()<.5)snd(["ketukan","derit","tetesan","tokek","cicak","motor"][Math.floor(Math.random()*6)],.35);
+    later(amb,35000+Math.random()*35000)})();
 }
 document.getElementById('start').onclick=()=>start(false);
 document.getElementById('tutbtn').onclick=()=>start(true);
