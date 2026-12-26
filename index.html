@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Shift Malam — Rumah Ambulans</title>
-<!-- shift-malam-game-penuh-jsp-rumah-ambulans-v2-flexbar -->
+<!-- shift-malam-game-penuh-jsp-rumah-ambulans-v3-hud-jsp -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#050607">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -18,24 +18,29 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Co
 @keyframes gr{0%{transform:translate(0,0)}33%{transform:translate(-14px,9px)}66%{transform:translate(11px,-13px)}100%{transform:translate(0,0)}}
 #vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.55) 100%)}
 #scan{position:absolute;inset:0;pointer-events:none;opacity:.14;background:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 3px)}
-.hud{position:absolute;font-size:clamp(11px,2.2vw,17px);letter-spacing:.08em;text-shadow:0 1px 3px #000;pointer-events:none;transition:opacity 1.2s}
-#cam{top:3.5%;left:3.5%} #clock{top:3.5%;right:3.5%;text-align:right}
-#rec{top:9%;left:3.5%;color:#ff5a4e} #rec b{animation:blink 1.2s steps(1) infinite}
+.hud{position:absolute;font-family:system-ui,-apple-system,"Segoe UI",sans-serif;font-size:clamp(11px,1.9vw,16px);letter-spacing:.04em;color:#f2f2ee;text-shadow:0 1px 3px rgba(0,0,0,.9);pointer-events:none;transition:opacity 1.2s;z-index:2}
+#topleft{top:3%;left:2.5%;line-height:1.45}
+#cam{font-weight:600}
+#rec{color:#ff6a5e;font-size:.82em}
+#rec b{animation:blink 1.2s steps(1) infinite}
 @keyframes blink{50%{opacity:.1}}
-#score{bottom:13%;left:3.5%}
-#bottombar{position:absolute;bottom:3.5%;left:2%;right:2%;display:flex;flex-wrap:wrap;gap:clamp(3px,.7vw,8px);align-items:stretch;transition:opacity 1.2s;z-index:2}
-#strip,#btns{display:contents}
-#bottombar button{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;padding:clamp(6px,1.4vh,11px) clamp(2px,.6vw,10px);font-size:clamp(9px,1.55vw,15px);letter-spacing:.03em}
-#bottombar #nvbtn{flex-grow:1.7}
-#bottombar #lapor{flex-grow:1.9;border-color:#d8c860}
-#strip button.on{background:rgba(190,40,30,.75);color:#fff}
-#score{bottom:12.5%;left:2%}
-button{font-family:inherit;background:rgba(8,12,8,.72);color:#cfd8cf;border:1px solid rgba(207,216,207,.55);padding:12px 16px;font-size:clamp(12px,2.4vw,17px);letter-spacing:.1em;cursor:pointer;border-radius:3px;touch-action:none}
-button:active{background:rgba(60,80,60,.85)}
+#score{bottom:3.5%;left:2.5%;font-size:clamp(10px,1.7vw,14px);opacity:.92}
+#score b{color:#e8c860;font-weight:600}
+.edge{position:absolute;top:50%;transform:translateY(-50%);width:clamp(44px,7vw,72px);height:38%;background:none;border:none;color:rgba(255,255,255,.85);font-size:clamp(30px,5vw,48px);font-weight:200;text-shadow:0 1px 6px #000;z-index:2;padding:0;transition:opacity 1.2s}
+.edge:active{background:none;color:#e8c860}
+#prevbtn{left:0}#nextbtn{right:0}
+#dots{position:absolute;bottom:3.8%;left:50%;transform:translateX(-50%);display:flex;gap:7px;z-index:2;transition:opacity 1.2s;pointer-events:none}
+#dots i{width:6px;height:6px;border-radius:50%;background:rgba(255,255,255,.35)}
+#dots i.on{background:#e8c860}
+#corner{position:absolute;right:2.5%;bottom:3.5%;display:flex;align-items:flex-end;gap:clamp(8px,1.6vw,16px);z-index:2;transition:opacity 1.2s}
+#nvbtn{width:clamp(48px,8.5vh,64px);height:clamp(48px,8.5vh,64px);border-radius:50%;background:rgba(10,14,10,.55);border:1.5px solid rgba(255,255,255,.65);color:#fff;font-family:system-ui,sans-serif;font-size:clamp(10px,1.6vw,13px);letter-spacing:.08em;padding:0}
+#nvbtn.on{background:rgba(46,110,52,.75);border-color:#9fe8a8;color:#eaffea}
+#lapor{position:relative;width:clamp(64px,12vh,88px);height:clamp(64px,12vh,88px);border-radius:50%;border:none;padding:0;background:conic-gradient(#c93a2e calc(var(--p,0)*1turn),rgba(255,255,255,.28) 0)}
+#lapor .inner{position:absolute;inset:5px;border-radius:50%;background:rgba(12,10,8,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f5eedd;font-family:system-ui,sans-serif;font-size:clamp(10px,1.7vw,14px);letter-spacing:.1em;line-height:1.25}
+#lapor .inner small{font-size:.68em;letter-spacing:.18em;color:#cbbd8f}
+#rotatehint{display:none}
+@media (orientation:portrait){#rotatehint{display:block;position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9;background:rgba(0,0,0,.75);color:#f0ead0;font-family:system-ui,sans-serif;font-size:13px;padding:8px 14px;border-radius:20px;letter-spacing:.06em;pointer-events:none}}
 .dim{opacity:.25}
-#lapor{position:relative;overflow:hidden}
-#laporfill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(190,40,30,.55)}
-#lapor span{position:relative}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.9);text-align:center;padding:22px;z-index:5;overflow-y:auto}
 .screen h1{font-size:clamp(20px,5vw,38px);letter-spacing:.22em;font-weight:normal}
 .screen p{max-width:620px;line-height:1.6;font-size:clamp(12px,2.6vw,16px);color:#aeb8ae;text-align:left}
@@ -63,15 +68,16 @@ a{color:#9fd8a8}
 <div id="stage"><div id="feedwrap">
 <img id="feed" src="assets/cam1-dasar.jpg" draggable="false">
 <div id="grain"></div><div id="scan"></div><div id="vig"></div>
-<div class="hud" id="cam">CAM 01 — TERAS</div>
-<div class="hud" id="clock">26-12-2026<br><span id="time">00:00:00</span></div>
-<div class="hud" id="rec"><b>●</b> REC</div>
-<div class="hud" id="score">TERCATAT 0 · SALAH 0/3 · LOLOS 0/3</div>
-<div id="bottombar"><div id="strip"></div>
-<div id="btns">
-<button id="nvbtn">NIGHT VISION</button>
-<button id="lapor"><div id="laporfill"></div><span>TAHAN — LAPOR</span></button>
-</div></div>
+<div class="hud" id="topleft"><span id="date">2026/12/27</span> <span id="time">00:00:00</span><br><span id="cam">CAM 01 · TERAS</span> <span id="rec"><b>●</b> REC</span></div>
+<div class="hud" id="score">LAPORAN <b>0</b> · SALAH 0/3 · LOLOS 0/3</div>
+<button class="edge" id="prevbtn" aria-label="Kamera sebelumnya">‹</button>
+<button class="edge" id="nextbtn" aria-label="Kamera berikutnya">›</button>
+<div id="dots"></div>
+<div id="corner">
+<button id="nvbtn">NV</button>
+<button id="lapor"><span class="inner"><small>TAHAN</small>LAPOR</span></button>
+</div>
+<div id="rotatehint">↻ Putar HP — main landscape</div>
 <div id="toast" class="hidden"><small>SUPERVISOR</small><div id="toasttext"></div></div>
 <div id="tut" class="hidden"></div>
 <img id="failimg" class="hidden" src="assets/gagal-12.jpg" draggable="false">
@@ -82,7 +88,7 @@ a{color:#9fd8a8}
 <p><b>PROPERTI 01 — RUMAH AMBULANS, BANDUNG</b><br>
 <b>FAKTA:</b> ambulans tua di rumah ini dijual dan dipindahkan tahun 2016. Seharusnya tidak pernah pulang lagi.<br>
 <b>KISAH BEREDAR:</b> tetangga bilang ambulans itu kadang pulang sendiri tengah malam, tanpa sopir. Belum pernah terbukti.<br>
-<b>TUGASMU:</b> pantau 6 kamera sampai 05.00. Kalau ada yang berubah, tahan <b>LAPOR</b> di kamera itu. Sebagian hal hanya terlihat di <b>NIGHT VISION</b>, sebagian hanya tanpa. Salah lapor 3 kali shift berakhir. Anomali yang dibiarkan lolos 3 kali juga.<br>
+<b>TUGASMU:</b> pantau 6 kamera sampai 05.00. Kalau ada yang berubah, tahan <b>LAPOR</b> di kamera itu. Sebagian hal hanya terlihat di mode malam <b>NV</b>, sebagian hanya tanpa. Pindah kamera pakai panah tepi atau geser layar. Salah lapor 3 kali shift berakhir. Anomali yang dibiarkan lolos 3 kali juga.<br>
 Gaji pokok Rp150.000 + Rp10.000 per anomali tercatat.</p>
 <button id="start">MULAI SHIFT</button>
 <button id="tutbtn">TUTORIAL SINGKAT</button>
@@ -96,7 +102,7 @@ Gaji pokok Rp150.000 + Rp10.000 per anomali tercatat.</p>
 <script>
 const SFX="https://shift-malam-ten.vercel.app/assets/sfx/";
 const CAMS=[
- {name:"CAM 01 — TERAS",base:"cam1-dasar.jpg",variants:[
+ {name:"CAM 01 · TERAS",base:"cam1-dasar.jpg",variants:[
   ["cam1-v01-kursi-berpindah.jpg","biasa"],
   ["cam1-v02-gerbang-terbuka.jpg","biasa"],
   ["cam1-v03-jejak-kaki-basah.jpg","biasa"],
@@ -166,7 +172,7 @@ function snd(name,vol=1){try{const a=audio[name]||(audio[name]=new Audio(SFX+nam
 function voice(name){if(rain)rain.volume=.05;snd(name,1);setTimeout(()=>{if(playing&&rain)rain.volume=.14},7000)}
 function fmt(m){const h=Math.floor(m/60)%24,mm=Math.floor(m%60),ss=Math.floor((m%1)*60);return String(h).padStart(2,'0')+":"+String(mm).padStart(2,'0')+":"+String(ss).padStart(2,'0')}
 function gameMin(){return Math.min(300,(Date.now()-startT)/SHIFT_MS*300)}
-function hud(){score.textContent=`TERCATAT ${recorded} · SALAH ${wrong}/3 · LOLOS ${missed}/3`}
+function hud(){score.innerHTML=`LAPORAN <b>${recorded}</b> · SALAH ${wrong}/3 · LOLOS ${missed}/3`}
 function later(fn,ms){timers.push(setTimeout(fn,ms))}
 function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function visibleFile(c){
@@ -175,9 +181,9 @@ function visibleFile(c){
   return CAMS[c].base;
 }
 function render(){feed.src="assets/"+visibleFile(cam);camEl.textContent=CAMS[cam].name;
-  document.querySelectorAll('#strip button').forEach((b,i)=>b.classList.toggle('on',i===cam));}
-function wake(){document.querySelectorAll('.hud,#bottombar').forEach(e=>e.classList.remove('dim'));
-  clearTimeout(idleT);idleT=setTimeout(()=>document.querySelectorAll('.hud,#bottombar').forEach(e=>e.classList.add('dim')),6000)}
+  document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i===cam));}
+function wake(){document.querySelectorAll('.hud,.edge,#dots,#corner').forEach(e=>e.classList.remove('dim'));
+  clearTimeout(idleT);idleT=setTimeout(()=>document.querySelectorAll('.hud,.edge,#dots,#corner').forEach(e=>e.classList.add('dim')),6000)}
 function scrambleClock(ms){const end=Date.now()+ms;const iv=setInterval(()=>{timeEl.textContent=fmt(Math.random()*300);if(Date.now()>end)clearInterval(iv)},70);
  document.querySelectorAll('.hud').forEach(h=>h.classList.add('glitchhud'));
  setTimeout(()=>document.querySelectorAll('.hud').forEach(h=>h.classList.remove('glitchhud')),ms)}
@@ -201,15 +207,19 @@ function maybeLens(){
   if(a&&a.sosok&&a.mode===(nv?"nv":"biasa")&&recorded>=1&&lensCount<2&&Math.random()<.45)lensScare();
 }
 function switchCam(c){if(!playing)return;cam=c;wake();snd("bel",.12);render();maybeLens();tutAdvance('cam')}
-const strip=document.getElementById('strip');
-CAMS.forEach((c,i)=>{const b=document.createElement('button');b.textContent="CAM 0"+(i+1);b.onclick=()=>switchCam(i);strip.appendChild(b)});
-document.getElementById('nvbtn').onclick=()=>{if(!playing)return;nv=!nv;feed.classList.toggle('nv',nv);snd("bel",.18);wake();render();maybeLens();tutAdvance('nv')};
+const dots=document.getElementById('dots');
+CAMS.forEach(()=>{dots.appendChild(document.createElement('i'))});
+document.getElementById('prevbtn').onclick=()=>switchCam((cam+5)%6);
+document.getElementById('nextbtn').onclick=()=>switchCam((cam+1)%6);
+document.getElementById('nvbtn').onclick=()=>{if(!playing)return;nv=!nv;feed.classList.toggle('nv',nv);document.getElementById('nvbtn').classList.toggle('on',nv);snd("bel",.18);wake();render();maybeLens();tutAdvance('nv')};
 let touchX=null;
 document.getElementById('feedwrap').addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;wake()},{passive:true});
 document.getElementById('feedwrap').addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;
   if(Math.abs(dx)>60)switchCam((cam+(dx<0?1:5))%6);touchX=null},{passive:true});
 document.addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='6')switchCam(+e.key-1);
-  if(e.key==='n'||e.key==='N')document.getElementById('nvbtn').click();
+  if(e.key==='n'||e.key==='N'||e.key==='w'||e.key==='W')document.getElementById('nvbtn').click();
+  if(e.key==='a'||e.key==='A')switchCam((cam+5)%6);
+  if(e.key==='d'||e.key==='D')switchCam((cam+1)%6);
   if(e.code==='Space'){e.preventDefault();holdBegin(e)}});
 document.addEventListener('keyup',e=>{if(e.code==='Space')holdEnd()});
 function spawn(){
@@ -242,12 +252,19 @@ function report(){
   }else{wrong++;snd("ketukan",1);hud();if(wrong>=3)fail("Dia tahu kamu panik.")}
 }
 let holdT=null,holdStart=0;
-const lapor=document.getElementById('lapor'),fill=document.getElementById('laporfill');
+const lapor=document.getElementById('lapor');
 function holdBegin(e){if(e.preventDefault)e.preventDefault();if(!playing)return;holdStart=Date.now();wake();
-  const tick=()=>{const p=(Date.now()-holdStart)/1200;fill.style.width=Math.min(100,p*100)+"%";
+  const tick=()=>{const p=(Date.now()-holdStart)/1200;lapor.style.setProperty("--p",Math.min(1,p));
     if(p>=1){report();holdEnd();return}holdT=requestAnimationFrame(tick)};tick()}
-function holdEnd(){cancelAnimationFrame(holdT);fill.style.width="0"}
+function holdEnd(){cancelAnimationFrame(holdT);lapor.style.setProperty("--p",0)}
 lapor.addEventListener('pointerdown',holdBegin);
+let feedHold=null;
+document.getElementById('feedwrap').addEventListener('pointerdown',e=>{
+  if(e.target.closest('button,.screen,#toast,#tut'))return;
+  feedHold={x:e.clientX,y:e.clientY};holdBegin(e)});
+document.getElementById('feedwrap').addEventListener('pointermove',e=>{
+  if(feedHold&&Math.hypot(e.clientX-feedHold.x,e.clientY-feedHold.y)>42){feedHold=null;holdEnd()}});
+['pointerup','pointercancel'].forEach(ev=>document.getElementById('feedwrap').addEventListener(ev,()=>{if(feedHold){feedHold=null;holdEnd()}}));
 ['pointerup','pointerleave','pointercancel'].forEach(ev=>lapor.addEventListener(ev,holdEnd));
 function toast(text){const t=document.getElementById('toast');document.getElementById('toasttext').textContent=text;
   t.classList.remove('hidden');t.style.opacity=1;
@@ -285,9 +302,9 @@ function showSlip(ok,reason){
 }
 // tutorial singkat terpandu
 const TUT=[
- ["Ini CAM 01. Ketuk CAM 02 di bawah untuk pindah kamera.",'cam','#bottombar'],
- ["Sebagian hal hanya terlihat di NIGHT VISION. Ketuk tombolnya.",'nv','#nvbtn'],
- ["Kalau ada yang berubah di kamera ini, TAHAN tombol LAPOR sampai penuh. Salah lapor 3 kali, shift berakhir.",'lapor','#lapor'],
+ ["Ini CAM 01. Ketuk panah › di tepi kanan (atau geser layar) untuk pindah kamera.",'cam','#nextbtn'],
+ ["Sebagian hal hanya terlihat di mode malam. Ketuk tombol lingkaran NV di kanan bawah.",'nv','#nvbtn'],
+ ["Kalau ada yang berubah, TAHAN lingkaran LAPOR (atau tahan di gambarnya) sampai lingkarannya penuh. Salah lapor 3 kali, shift berakhir.",'lapor','#lapor'],
 ];
 function tutShow(){
   const t=document.getElementById('tut');
