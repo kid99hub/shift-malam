@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Shift Malam — Rumah Ambulans</title>
-<!-- shift-malam-game-penuh-jsp-rumah-ambulans-v1-uifix-nv -->
+<!-- shift-malam-game-penuh-jsp-rumah-ambulans-v2-flexbar -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#050607">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -23,18 +23,13 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Co
 #rec{top:9%;left:3.5%;color:#ff5a4e} #rec b{animation:blink 1.2s steps(1) infinite}
 @keyframes blink{50%{opacity:.1}}
 #score{bottom:13%;left:3.5%}
-#strip{position:absolute;bottom:4%;left:3.5%;display:flex;gap:6px;transition:opacity 1.2s;max-width:54%}
-#strip button{padding:8px 10px;font-size:clamp(10px,2vw,14px);white-space:nowrap}
+#bottombar{position:absolute;bottom:3.5%;left:2%;right:2%;display:flex;flex-wrap:wrap;gap:clamp(3px,.7vw,8px);align-items:stretch;transition:opacity 1.2s;z-index:2}
+#strip,#btns{display:contents}
+#bottombar button{flex:1 1 0;min-width:0;white-space:nowrap;overflow:hidden;padding:clamp(6px,1.4vh,11px) clamp(2px,.6vw,10px);font-size:clamp(9px,1.55vw,15px);letter-spacing:.03em}
+#bottombar #nvbtn{flex-grow:1.7}
+#bottombar #lapor{flex-grow:1.9;border-color:#d8c860}
 #strip button.on{background:rgba(190,40,30,.75);color:#fff}
-#btns{position:absolute;bottom:4%;right:3.5%;display:flex;gap:10px;transition:opacity 1.2s;max-width:42%}
-#btns button{white-space:nowrap}
-@media (max-width:1000px){
-#strip{gap:4px;left:2%}
-#strip button{padding:7px 6px;font-size:11px;letter-spacing:.02em}
-#btns{gap:6px;right:2%}
-#btns button{padding:9px 8px;font-size:11px;letter-spacing:.04em}
 #score{bottom:12.5%;left:2%}
-}
 button{font-family:inherit;background:rgba(8,12,8,.72);color:#cfd8cf;border:1px solid rgba(207,216,207,.55);padding:12px 16px;font-size:clamp(12px,2.4vw,17px);letter-spacing:.1em;cursor:pointer;border-radius:3px;touch-action:none}
 button:active{background:rgba(60,80,60,.85)}
 .dim{opacity:.25}
@@ -72,11 +67,11 @@ a{color:#9fd8a8}
 <div class="hud" id="clock">26-12-2026<br><span id="time">00:00:00</span></div>
 <div class="hud" id="rec"><b>●</b> REC</div>
 <div class="hud" id="score">TERCATAT 0 · SALAH 0/3 · LOLOS 0/3</div>
-<div id="strip"></div>
+<div id="bottombar"><div id="strip"></div>
 <div id="btns">
 <button id="nvbtn">NIGHT VISION</button>
 <button id="lapor"><div id="laporfill"></div><span>TAHAN — LAPOR</span></button>
-</div>
+</div></div>
 <div id="toast" class="hidden"><small>SUPERVISOR</small><div id="toasttext"></div></div>
 <div id="tut" class="hidden"></div>
 <img id="failimg" class="hidden" src="assets/gagal-12.jpg" draggable="false">
@@ -181,8 +176,8 @@ function visibleFile(c){
 }
 function render(){feed.src="assets/"+visibleFile(cam);camEl.textContent=CAMS[cam].name;
   document.querySelectorAll('#strip button').forEach((b,i)=>b.classList.toggle('on',i===cam));}
-function wake(){document.querySelectorAll('.hud,#strip,#btns').forEach(e=>e.classList.remove('dim'));
-  clearTimeout(idleT);idleT=setTimeout(()=>document.querySelectorAll('.hud,#strip,#btns').forEach(e=>e.classList.add('dim')),6000)}
+function wake(){document.querySelectorAll('.hud,#bottombar').forEach(e=>e.classList.remove('dim'));
+  clearTimeout(idleT);idleT=setTimeout(()=>document.querySelectorAll('.hud,#bottombar').forEach(e=>e.classList.add('dim')),6000)}
 function scrambleClock(ms){const end=Date.now()+ms;const iv=setInterval(()=>{timeEl.textContent=fmt(Math.random()*300);if(Date.now()>end)clearInterval(iv)},70);
  document.querySelectorAll('.hud').forEach(h=>h.classList.add('glitchhud'));
  setTimeout(()=>document.querySelectorAll('.hud').forEach(h=>h.classList.remove('glitchhud')),ms)}
@@ -290,7 +285,7 @@ function showSlip(ok,reason){
 }
 // tutorial singkat terpandu
 const TUT=[
- ["Ini CAM 01. Ketuk CAM 02 di bawah untuk pindah kamera.",'cam','#strip'],
+ ["Ini CAM 01. Ketuk CAM 02 di bawah untuk pindah kamera.",'cam','#bottombar'],
  ["Sebagian hal hanya terlihat di NIGHT VISION. Ketuk tombolnya.",'nv','#nvbtn'],
  ["Kalau ada yang berubah di kamera ini, TAHAN tombol LAPOR sampai penuh. Salah lapor 3 kali, shift berakhir.",'lapor','#lapor'],
 ];
@@ -333,7 +328,12 @@ let installPrompt=null;
 window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;
   document.getElementById('installbtn').classList.remove('hidden')});
 document.getElementById('installbtn').onclick=()=>{if(installPrompt)installPrompt.prompt()};
-if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
+  const hadController=!!navigator.serviceWorker.controller;
+  navigator.serviceWorker.addEventListener('controllerchange',()=>{
+    if(hadController&&!sessionStorage.getItem('sm-sw-reloaded')){
+      sessionStorage.setItem('sm-sw-reloaded','1');location.reload()}});
+  navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 window.__game={get state(){return{playing,cam,nv,recorded,wrong,missed,lensCount,lastHitMs,active:[...active.values()].map(a=>a.f),variants:CAMS.reduce((n,c)=>n+c.variants.length,0)}},
  switchCam,report,fail,finish,forceLens:lensScare,
  forceAnomaly(ci,idx){const v=CAMS[ci].variants[idx||0];const a={cam:ci,f:v[0],mode:v[1],sosok:/sosok|nenek|wajah|tangan|rambut/.test(v[0])};active.set(ci,a);if(ci===cam)render();return a.f}};
