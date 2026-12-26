@@ -1,0 +1,332 @@
+<!DOCTYPE html>
+<html lang="id"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
+<title>Shift Malam — Rumah Ambulans</title>
+<!-- shift-malam-game-penuh-jsp-rumah-ambulans-v1 -->
+<link rel="manifest" href="manifest.webmanifest">
+<meta name="theme-color" content="#050607">
+<link rel="apple-touch-icon" href="icon-192.png">
+<style>
+*{margin:0;padding:0;box-sizing:border-box;-webkit-touch-callout:none;user-select:none;-webkit-user-select:none}
+html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Courier New",monospace;color:#cfd8cf}
+#stage{position:fixed;inset:0;display:flex;align-items:center;justify-content:center;background:#000}
+#feedwrap{position:relative;width:min(100vw,177.78vh);height:min(56.25vw,100vh);overflow:hidden;background:#000}
+@media (orientation:portrait){#feedwrap{width:100dvh;height:100dvw;transform:rotate(90deg)}}
+#feed{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;pointer-events:none;filter:contrast(1.05) brightness(.96)}
+#feed.nv{filter:grayscale(1) sepia(.6) hue-rotate(70deg) saturate(1.6) brightness(1.15) contrast(1.1)}
+#grain{position:absolute;inset:-40px;pointer-events:none;opacity:.16;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='140' height='140'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2'/%3E%3C/filter%3E%3Crect width='140' height='140' filter='url(%23n)' opacity='.9'/%3E%3C/svg%3E");animation:gr .18s steps(3) infinite}
+@keyframes gr{0%{transform:translate(0,0)}33%{transform:translate(-14px,9px)}66%{transform:translate(11px,-13px)}100%{transform:translate(0,0)}}
+#vig{position:absolute;inset:0;pointer-events:none;background:radial-gradient(ellipse at center,transparent 58%,rgba(0,0,0,.55) 100%)}
+#scan{position:absolute;inset:0;pointer-events:none;opacity:.14;background:repeating-linear-gradient(0deg,#000 0 1px,transparent 1px 3px)}
+.hud{position:absolute;font-size:clamp(11px,2.2vw,17px);letter-spacing:.08em;text-shadow:0 1px 3px #000;pointer-events:none;transition:opacity 1.2s}
+#cam{top:3.5%;left:3.5%} #clock{top:3.5%;right:3.5%;text-align:right}
+#rec{top:9%;left:3.5%;color:#ff5a4e} #rec b{animation:blink 1.2s steps(1) infinite}
+@keyframes blink{50%{opacity:.1}}
+#score{bottom:13%;left:3.5%}
+#strip{position:absolute;bottom:4%;left:3.5%;display:flex;gap:6px;transition:opacity 1.2s}
+#strip button{padding:8px 10px;font-size:clamp(10px,2vw,14px)}
+#strip button.on{background:rgba(190,40,30,.75);color:#fff}
+#btns{position:absolute;bottom:4%;right:3.5%;display:flex;gap:10px;transition:opacity 1.2s}
+button{font-family:inherit;background:rgba(8,12,8,.72);color:#cfd8cf;border:1px solid rgba(207,216,207,.55);padding:12px 16px;font-size:clamp(12px,2.4vw,17px);letter-spacing:.1em;cursor:pointer;border-radius:3px;touch-action:none}
+button:active{background:rgba(60,80,60,.85)}
+.dim{opacity:.25}
+#lapor{position:relative;overflow:hidden}
+#laporfill{position:absolute;left:0;top:0;bottom:0;width:0;background:rgba(190,40,30,.55)}
+#lapor span{position:relative}
+.screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.9);text-align:center;padding:22px;z-index:5;overflow-y:auto}
+.screen h1{font-size:clamp(20px,5vw,38px);letter-spacing:.22em;font-weight:normal}
+.screen p{max-width:620px;line-height:1.6;font-size:clamp(12px,2.6vw,16px);color:#aeb8ae;text-align:left}
+.screen p b{color:#e8f0e8}
+.hidden{display:none!important}
+#slip{background:#e8e4d8;color:#1c1c1c;padding:24px 32px;min-width:min(86vw,400px);text-align:left;line-height:1.85;font-size:15px;box-shadow:0 8px 40px #000}
+#slip h2{text-align:center;letter-spacing:.18em;font-size:17px;border-bottom:1px dashed #888;padding-bottom:8px;margin-bottom:10px}
+#slip .row{display:flex;justify-content:space-between;gap:20px}
+#failimg{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;z-index:4;pointer-events:none}
+.shake{animation:shk .09s linear infinite}
+@keyframes shk{0%{transform:translate(3px,-2px)}50%{transform:translate(-4px,3px)}100%{transform:translate(2px,2px)}}
+#flash{position:absolute;inset:0;background:#fff;opacity:0;pointer-events:none;z-index:6}
+#black{position:absolute;inset:0;background:#000;opacity:0;pointer-events:none;z-index:3}
+.lenshit{animation:lens .07s steps(2) infinite;transform:scale(1.07)}
+@keyframes lens{0%{transform:scale(1.07) translate(4px,-3px);filter:contrast(1.25) brightness(1.12)}50%{transform:scale(1.09) translate(-5px,3px);filter:contrast(1.1) hue-rotate(-12deg)}100%{transform:scale(1.06) translate(2px,4px)}}
+.glitchhud{animation:gh .08s steps(2) infinite}
+@keyframes gh{0%{transform:translate(2px,0);opacity:.6}50%{transform:translate(-3px,1px);opacity:1}100%{transform:translate(1px,-1px)}}
+#toast{position:absolute;top:16%;right:3.5%;max-width:min(72vw,340px);background:rgba(6,10,6,.85);border:1px solid rgba(207,216,207,.4);padding:10px 14px;font-size:clamp(11px,2.4vw,15px);line-height:1.5;z-index:4;transition:opacity .6s}
+#toast small{color:#8fa08f;letter-spacing:.15em}
+#tut{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);background:rgba(6,10,6,.92);border:1px solid #d8c860;color:#f0ead0;padding:12px 18px;font-size:clamp(12px,2.6vw,16px);line-height:1.55;z-index:7;max-width:min(88vw,520px);text-align:center}
+.pulse{animation:pl 1s ease-in-out infinite;outline:2px solid #d8c860}
+@keyframes pl{50%{outline-color:transparent}}
+a{color:#9fd8a8}
+</style></head><body>
+<div id="stage"><div id="feedwrap">
+<img id="feed" src="assets/cam1-dasar.jpg" draggable="false">
+<div id="grain"></div><div id="scan"></div><div id="vig"></div>
+<div class="hud" id="cam">CAM 01 — TERAS</div>
+<div class="hud" id="clock">26-12-2026<br><span id="time">00:00:00</span></div>
+<div class="hud" id="rec"><b>●</b> REC</div>
+<div class="hud" id="score">TERCATAT 0 · SALAH 0/3 · LOLOS 0/3</div>
+<div id="strip"></div>
+<div id="btns">
+<button id="nvbtn">NIGHT VISION</button>
+<button id="lapor"><div id="laporfill"></div><span>TAHAN — LAPOR</span></button>
+</div>
+<div id="toast" class="hidden"><small>SUPERVISOR</small><div id="toasttext"></div></div>
+<div id="tut" class="hidden"></div>
+<img id="failimg" class="hidden" src="assets/gagal-12.jpg" draggable="false">
+<div id="black"></div><div id="flash"></div>
+
+<div class="screen" id="brief">
+<h1>SHIFT MALAM</h1>
+<p><b>PROPERTI 01 — RUMAH AMBULANS, BANDUNG</b><br>
+<b>FAKTA:</b> ambulans tua di rumah ini dijual dan dipindahkan tahun 2016. Seharusnya tidak pernah pulang lagi.<br>
+<b>KISAH BEREDAR:</b> tetangga bilang ambulans itu kadang pulang sendiri tengah malam, tanpa sopir. Belum pernah terbukti.<br>
+<b>TUGASMU:</b> pantau 6 kamera sampai 05.00. Kalau ada yang berubah, tahan <b>LAPOR</b> di kamera itu. Sebagian hal hanya terlihat di <b>NIGHT VISION</b>, sebagian hanya tanpa. Salah lapor 3 kali shift berakhir. Anomali yang dibiarkan lolos 3 kali juga.<br>
+Gaji pokok Rp150.000 + Rp10.000 per anomali tercatat.</p>
+<button id="start">MULAI SHIFT</button>
+<button id="tutbtn">TUTORIAL SINGKAT</button>
+<button id="installbtn" class="hidden">⬇ PASANG APLIKASI</button>
+<p style="font-size:12px;text-align:center">Pasang: buka link ini langsung di Chrome → menu ⋮ → Pasang aplikasi.<br>Sponsor: Kopi Senja · Teh Melati Rumah</p>
+</div>
+
+<div class="screen hidden" id="end"><div id="slip"></div>
+<button id="again">SHIFT LAGI</button></div>
+</div></div>
+<script>
+const SFX="https://shift-malam-ten.vercel.app/assets/sfx/";
+const CAMS=[
+ {name:"CAM 01 — TERAS",base:"cam1-dasar.jpg",variants:[
+  ["cam1-v01-kursi-berpindah.jpg","biasa"],
+  ["cam1-v02-gerbang-terbuka.jpg","biasa"],
+  ["cam1-v03-jejak-kaki-basah.jpg","biasa"],
+  ["cam1-v04-perempuan-rambut-panjang.jpg","nv"],
+  ["cam1-v05-ambulans-tua.jpg","biasa"],
+  ["cam1-v06-tangan-di-kaca.jpg","nv"],
+  ["cam1-v07-lampu-teras-mati.jpg","biasa"],
+  ["cam1-v08-nenek-di-kursi.jpg","nv"]]},
+ {name:"CAM 02 — RUANG TAMU",base:"cam2-dasar.jpg",variants:[
+  ["cam2-v01-jam-hilang.jpg","biasa"],["cam2-v02-kursi-berpindah.jpg","biasa"],["cam2-v03-boneka.jpg","biasa"],
+  ["cam2-v04-sosok-duduk.jpg","nv"],["cam2-v05-tangan-kaca.jpg","nv"],["cam2-v06-darah-dinding.jpg","biasa"],
+  ["cam2-v07-pintu-terbuka.jpg","biasa"],["cam2-v08-tulisan-dinding.jpg","biasa"],["cam2-v09-orb.jpg","nv"],
+  ["cam2-v10-tv-static.jpg","biasa"],["cam2-v11-foto-menghitam.jpg","biasa"],["cam2-v12-sosok-berdiri.jpg","nv"]]},
+ {name:"CAM 03 — DAPUR",base:"cam3-dasar.jpg",variants:[
+  ["cam3-v01-galon-terbalik.jpg","biasa"],
+  ["cam3-v02-keran-mengalir.jpg","biasa"],
+  ["cam3-v03-lemari-terbuka.jpg","biasa"],
+  ["cam3-v04-rambut-langit-langit.jpg","nv"],
+  ["cam3-v05-kursi-berpindah.jpg","biasa"],
+  ["cam3-v06-sosok-sudut.jpg","nv"],
+  ["cam3-v07-darah-dinding.jpg","biasa"],
+  ["cam3-v08-wajah-jendela.jpg","nv"]]},
+ {name:"CAM 04 — KAMAR TIDUR",base:"cam4-dasar.jpg",variants:[
+  ["cam4-v01-sajadah-terangkat.jpg","biasa"],
+  ["cam4-v02-lemari-terbuka.jpg","biasa"],
+  ["cam4-v03-kasur-berantakan.jpg","biasa"],
+  ["cam4-v04-perempuan-tepi-kasur.jpg","nv"],
+  ["cam4-v05-cermin-berwajah.jpg","nv"],
+  ["cam4-v06-boneka-kasur.jpg","biasa"],
+  ["cam4-v07-cakaran-dinding.jpg","biasa"],
+  ["cam4-v08-nenek-sudut.jpg","nv"]]},
+ {name:"CAM 05 — KAMAR MANDI",base:"cam5-dasar.jpg",variants:[
+  ["cam5-v01-keran-mengalir.jpg","biasa"],
+  ["cam5-v02-air-keruh-merah.jpg","biasa"],
+  ["cam5-v03-gayung-terbalik.jpg","biasa"],
+  ["cam5-v04-wajah-cermin.jpg","nv"],
+  ["cam5-v05-jejak-kaki-basah.jpg","biasa"],
+  ["cam5-v06-rambut-langit-langit.jpg","nv"],
+  ["cam5-v07-darah-dinding.jpg","biasa"],
+  ["cam5-v08-sosok-sudut.jpg","nv"]]},
+ {name:"CAM 06 — GARASI",base:"cam6-dasar.jpg",variants:[
+  ["cam6-v01-kardus-terbuka.jpg","biasa"],
+  ["cam6-v02-gerbang-terbuka.jpg","biasa"],
+  ["cam6-v03-jejak-ban.jpg","biasa"],
+  ["cam6-v04-sosok-gerbang.jpg","nv"],
+  ["cam6-v05-ambulans-tua.jpg","biasa"],
+  ["cam6-v06-nenek-bangku.jpg","nv"],
+  ["cam6-v07-lampu-mati.jpg","biasa"],
+  ["cam6-v08-tangan-kardus.jpg","nv"]]},
+];
+const SUP=[
+ [30,"sup-0030","Jangan tidur. Kalau ngantuk, cuci muka. Tapi air di kamera lima, jangan dipakai."],
+ [92,"sup-0132","Petugas sebelum kamu berhenti di tengah shift. Gaji terakhirnya tidak pernah diambil. Kamu jangan."],
+ [152,"sup-0232","Kalau dengar sirene, jangan langsung lapor. Tunggu sampai kamu yakin dia sudah parkir."],
+ [212,"sup-0332","Ini tidak kutulis di memo. Ambulans itu dulu kendaraan keluarga itu sendiri. Sopirnya, ayahnya."],
+ [256,"sup-0416","Sebentar lagi pagi. Apa pun yang mengetuk, jangan dijawab. Ketiga kalinya, jangan."],
+];
+const feed=document.getElementById('feed'),score=document.getElementById('score'),timeEl=document.getElementById('time'),camEl=document.getElementById('cam');
+let cam=0,nv=false,recorded=0,wrong=0,missed=0,playing=false,startT=0,lensCount=0,lastHitMs=null,timers=[],active=new Map(),used=new Set(),supIdx=0,idleT=null,tutStep=-1;
+const SHIFT_MS=8*60*1000; // 00.00-05.00 dalam 8 menit nyata
+// preload wajah pilihan Jeffrey 7 + 12
+["wajah-lensa-7.jpg","gagal-12.jpg"].concat(CAMS.map(c=>c.base)).forEach(f=>{const i=new Image();i.src="assets/"+f;if(i.decode)i.decode().catch(()=>{})});
+const hitAudio={};["hit-jeritan","hit-serangan"].forEach(n=>{hitAudio[n]=new Audio("assets/"+n+".mp3");hitAudio[n].preload="auto";hitAudio[n].load()});
+function hit(n){try{const a=hitAudio[n];a.currentTime=0;a.volume=1;a.play().catch(()=>{})}catch(e){}}
+const audio={};let rain=null;
+function snd(name,vol=1){try{const a=audio[name]||(audio[name]=new Audio(SFX+name+".mp3"));a.currentTime=0;a.volume=vol;a.play().catch(()=>{})}catch(e){}}
+function voice(name){if(rain)rain.volume=.05;snd(name,1);setTimeout(()=>{if(playing&&rain)rain.volume=.14},7000)}
+function fmt(m){const h=Math.floor(m/60)%24,mm=Math.floor(m%60),ss=Math.floor((m%1)*60);return String(h).padStart(2,'0')+":"+String(mm).padStart(2,'0')+":"+String(ss).padStart(2,'0')}
+function gameMin(){return Math.min(300,(Date.now()-startT)/SHIFT_MS*300)}
+function hud(){score.textContent=`TERCATAT ${recorded} · SALAH ${wrong}/3 · LOLOS ${missed}/3`}
+function later(fn,ms){timers.push(setTimeout(fn,ms))}
+function clearTimers(){timers.forEach(clearTimeout);timers=[]}
+function visibleFile(c){
+  const a=active.get(c);
+  if(a&&a.mode===(nv?"nv":"biasa"))return a.f;
+  return CAMS[c].base;
+}
+function render(){feed.src="assets/"+visibleFile(cam);camEl.textContent=CAMS[cam].name;
+  document.querySelectorAll('#strip button').forEach((b,i)=>b.classList.toggle('on',i===cam));}
+function wake(){document.querySelectorAll('.hud,#strip,#btns').forEach(e=>e.classList.remove('dim'));
+  clearTimeout(idleT);idleT=setTimeout(()=>document.querySelectorAll('.hud,#strip,#btns').forEach(e=>e.classList.add('dim')),6000)}
+function scrambleClock(ms){const end=Date.now()+ms;const iv=setInterval(()=>{timeEl.textContent=fmt(Math.random()*300);if(Date.now()>end)clearInterval(iv)},70);
+ document.querySelectorAll('.hud').forEach(h=>h.classList.add('glitchhud'));
+ setTimeout(()=>document.querySelectorAll('.hud').forEach(h=>h.classList.remove('glitchhud')),ms)}
+function lensScare(){
+  if(lensCount>=2||!playing)return false;
+  lensCount++;const black=document.getElementById('black');black.style.opacity=0;
+  const t0=performance.now();
+  if(rain)rain.volume=0;
+  feed.src="assets/wajah-lensa-7.jpg";feed.classList.add('lenshit');
+  hit("hit-jeritan");scrambleClock(1100);
+  if(navigator.vibrate)navigator.vibrate([220,25,320,25,480]);
+  requestAnimationFrame(()=>{lastHitMs=Math.round((performance.now()-t0)*10)/10});
+  setTimeout(()=>{feed.classList.remove('lenshit');black.style.opacity=1;
+    if(rain&&playing)rain.volume=.14;
+    setTimeout(()=>{black.style.opacity=0;if(playing)render()},110)},1100);
+  return true;
+}
+function maybeLens(){
+  // langka: hanya bila anomali sosok aktif terlihat di kamera ini, maks 2x/shift
+  const a=active.get(cam);
+  if(a&&a.sosok&&a.mode===(nv?"nv":"biasa")&&recorded>=1&&lensCount<2&&Math.random()<.45)lensScare();
+}
+function switchCam(c){if(!playing)return;cam=c;wake();snd("bel",.12);render();maybeLens();tutAdvance('cam')}
+const strip=document.getElementById('strip');
+CAMS.forEach((c,i)=>{const b=document.createElement('button');b.textContent="CAM 0"+(i+1);b.onclick=()=>switchCam(i);strip.appendChild(b)});
+document.getElementById('nvbtn').onclick=()=>{if(!playing)return;nv=!nv;feed.classList.toggle('nv',nv);snd("bel",.18);wake();render();maybeLens();tutAdvance('nv')};
+let touchX=null;
+document.getElementById('feedwrap').addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;wake()},{passive:true});
+document.getElementById('feedwrap').addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;
+  if(Math.abs(dx)>60)switchCam((cam+(dx<0?1:5))%6);touchX=null},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='6')switchCam(+e.key-1);
+  if(e.key==='n'||e.key==='N')document.getElementById('nvbtn').click();
+  if(e.code==='Space'){e.preventDefault();holdBegin(e)}});
+document.addEventListener('keyup',e=>{if(e.code==='Space')holdEnd()});
+function spawn(){
+  if(!playing)return;
+  const m=gameMin();
+  const maxActive=m<150?2:3;
+  if(active.size<maxActive){
+    const pool=[];
+    CAMS.forEach((c,ci)=>{if(active.has(ci))return;c.variants.forEach(v=>{if(!used.has(v[0]))pool.push({cam:ci,f:v[0],mode:v[1],sosok:/sosok|nenek|wajah|tangan|rambut/.test(v[0])})})});
+    if(pool.length){
+      const a=pool[Math.floor(Math.random()*pool.length)];
+      used.add(a.f);active.set(a.cam,a);
+      const i=new Image();i.src="assets/"+a.f;
+      if(a.cam===cam)render();
+      if(Math.random()<.5)snd(["ketukan","derit","langkah","cekikikan","tetesan"][Math.floor(Math.random()*5)],.7);
+      a.expire=setTimeout(()=>{if(!playing||active.get(a.cam)!==a)return;
+        active.delete(a.cam);missed++;hud();if(a.cam===cam)render();
+        if(missed>=3)fail("Yang ketiga tidak lagi di dalam rumah.");
+      },45000+Math.random()*30000); // hilang sendiri 45-75 dtk = lolos
+    }
+  }
+  const gap=m<100?20000+Math.random()*12000:(m<220?15000+Math.random()*10000:11000+Math.random()*8000);
+  later(spawn,gap);
+}
+function report(){
+  if(!playing)return;wake();
+  const a=active.get(cam);
+  if(a&&a.mode===(nv?"nv":"biasa")){
+    clearTimeout(a.expire);active.delete(cam);recorded++;snd("bel",.5);hud();render();tutAdvance('lapor');
+  }else{wrong++;snd("ketukan",1);hud();if(wrong>=3)fail("Dia tahu kamu panik.")}
+}
+let holdT=null,holdStart=0;
+const lapor=document.getElementById('lapor'),fill=document.getElementById('laporfill');
+function holdBegin(e){if(e.preventDefault)e.preventDefault();if(!playing)return;holdStart=Date.now();wake();
+  const tick=()=>{const p=(Date.now()-holdStart)/1200;fill.style.width=Math.min(100,p*100)+"%";
+    if(p>=1){report();holdEnd();return}holdT=requestAnimationFrame(tick)};tick()}
+function holdEnd(){cancelAnimationFrame(holdT);fill.style.width="0"}
+lapor.addEventListener('pointerdown',holdBegin);
+['pointerup','pointerleave','pointercancel'].forEach(ev=>lapor.addEventListener(ev,holdEnd));
+function toast(text){const t=document.getElementById('toast');document.getElementById('toasttext').textContent=text;
+  t.classList.remove('hidden');t.style.opacity=1;
+  setTimeout(()=>{t.style.opacity=0;setTimeout(()=>t.classList.add('hidden'),700)},9000)}
+function fail(reason){
+  if(!playing)return;playing=false;clearTimers();active.forEach(a=>clearTimeout(a.expire));active.clear();
+  const black=document.getElementById('black');black.style.opacity=0;
+  const t0=performance.now();
+  if(rain)rain.volume=0;
+  const fl=document.getElementById('flash');fl.style.background="#7a0d08";fl.style.opacity=.8;
+  const fi=document.getElementById('failimg');fi.classList.remove('hidden');fi.classList.add('shake');
+  hit("hit-serangan");scrambleClock(1700);
+  if(navigator.vibrate)navigator.vibrate([300,30,420,30,650]);
+  requestAnimationFrame(()=>{lastHitMs=Math.round((performance.now()-t0)*10)/10});
+  setTimeout(()=>{fl.style.opacity=0;fl.style.background="#fff"},90);
+  setTimeout(()=>{black.style.opacity=1;setTimeout(()=>{fi.classList.remove('shake');black.style.opacity=0;showSlip(false,reason)},130)},1700);
+}
+function finish(){if(!playing)return;playing=false;clearTimers();showSlip(true)}
+function showSlip(ok,reason){
+  const gaji=ok?150000+recorded*10000-wrong*25000:0;
+  document.getElementById('slip').innerHTML=
+   `<h2>SLIP GAJI — SHIFT MALAM</h2>
+    <div class="row"><span>Properti</span><span>01 · Rumah Ambulans</span></div>
+    <div class="row"><span>Anomali tercatat</span><span>${recorded}</span></div>
+    <div class="row"><span>Salah lapor</span><span>${wrong}</span></div>
+    <div class="row"><span>Anomali lolos</span><span>${missed}</span></div>
+    <div class="row"><span>Gaji pokok</span><span>${ok?"Rp150.000":"HANGUS"}</span></div>
+    <div class="row"><span>Bonus laporan</span><span>Rp${(recorded*10000).toLocaleString('id-ID')}</span></div>
+    <div class="row"><span>Potongan</span><span>-Rp${(wrong*25000).toLocaleString('id-ID')}</span></div>
+    <div class="row" style="border-top:1px dashed #888;margin-top:8px;padding-top:8px"><b>Dibawa pulang</b><b>Rp${gaji.toLocaleString('id-ID')}</b></div>
+    <p style="text-align:center;margin-top:10px;font-size:12px">${ok?"Pagi datang. Di meja supervisor sudah ada berkas berikutnya: PROPERTI 02 — RUMAH KENTANG. Gajinya lebih besar. Alasannya tidak ditulis.":(reason||"Kamera tidak lagi menjawab.")}<br>
+    Catatan lembaga: fakta dan kisah beredar dipisah di memo. Nama dan alamat disamarkan.<br>
+    Sponsor: Kopi Senja · Teh Melati Rumah · <a href="https://saweria.co/jferdinand1782" target="_blank">Saweria</a></p>`;
+  document.getElementById('end').classList.remove('hidden');
+}
+// tutorial singkat terpandu
+const TUT=[
+ ["Ini CAM 01. Ketuk CAM 02 di bawah untuk pindah kamera.",'cam','#strip'],
+ ["Sebagian hal hanya terlihat di NIGHT VISION. Ketuk tombolnya.",'nv','#nvbtn'],
+ ["Kalau ada yang berubah di kamera ini, TAHAN tombol LAPOR sampai penuh. Salah lapor 3 kali, shift berakhir.",'lapor','#lapor'],
+];
+function tutShow(){
+  const t=document.getElementById('tut');
+  document.querySelectorAll('.pulse').forEach(e=>e.classList.remove('pulse'));
+  if(tutStep<0||tutStep>=TUT.length){t.classList.add('hidden');tutStep=-1;return}
+  t.textContent=`TUTORIAL ${tutStep+1}/3 — ${TUT[tutStep][0]}`;
+  t.classList.remove('hidden');
+  const el=document.querySelector(TUT[tutStep][2]);if(el)el.classList.add('pulse');
+}
+function tutAdvance(kind){if(tutStep>=0&&TUT[tutStep]&&TUT[tutStep][1]===kind){tutStep++;tutShow()}}
+function start(withTut){
+  recorded=0;wrong=0;missed=0;cam=0;nv=false;lensCount=0;supIdx=0;used=new Set();active.clear();
+  feed.classList.remove('nv','lenshit');
+  document.getElementById('failimg').classList.add('hidden');
+  document.getElementById('brief').classList.add('hidden');
+  document.getElementById('end').classList.add('hidden');
+  hud();playing=true;startT=Date.now();render();wake();
+  const el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen({navigationUI:"hide"}).catch(()=>{});
+  if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});
+  if(!rain){rain=new Audio(SFX+"hujan-seng.mp3");rain.loop=true;rain.volume=.14;rain.play().catch(()=>{})}
+  else rain.volume=.14;
+  voice("sup-intro-1");toast("Gampang kok. Pantau enam kamera sampai jam lima. Kalau ada yang salah, tahan LAPOR di kamera itu.");
+  tutStep=withTut?0:-1;tutShow();
+  later(spawn,18000+Math.random()*8000); // baseline membosankan dulu
+  (function amb(){if(!playing)return;
+    if(Math.random()<.7)snd(["ketukan","derit","tetesan","tokek","cicak","motor"][Math.floor(Math.random()*6)],.45);
+    later(amb,9000+Math.random()*14000)})();
+}
+document.getElementById('start').onclick=()=>start(false);
+document.getElementById('tutbtn').onclick=()=>start(true);
+document.getElementById('again').onclick=()=>start(false);
+setInterval(()=>{if(!playing)return;const m=gameMin();timeEl.textContent=fmt(m);
+  if(supIdx<SUP.length&&m>=SUP[supIdx][0]){voice(SUP[supIdx][1]);toast(SUP[supIdx][2]);supIdx++}
+  if(m>=300)finish()},250);
+document.addEventListener('contextmenu',e=>e.preventDefault());
+document.addEventListener('dragstart',e=>e.preventDefault());
+let installPrompt=null;
+window.addEventListener('beforeinstallprompt',e=>{e.preventDefault();installPrompt=e;
+  document.getElementById('installbtn').classList.remove('hidden')});
+document.getElementById('installbtn').onclick=()=>{if(installPrompt)installPrompt.prompt()};
+if('serviceWorker' in navigator&&location.protocol.startsWith('http'))navigator.serviceWorker.register('sw.js').catch(()=>{});
+window.__game={get state(){return{playing,cam,nv,recorded,wrong,missed,lensCount,lastHitMs,active:[...active.values()].map(a=>a.f),variants:CAMS.reduce((n,c)=>n+c.variants.length,0)}},
+ switchCam,report,fail,finish,forceLens:lensScare,
+ forceAnomaly(ci,idx){const v=CAMS[ci].variants[idx||0];const a={cam:ci,f:v[0],mode:v[1],sosok:/sosok|nenek|wajah|tangan|rambut/.test(v[0])};active.set(ci,a);if(ci===cam)render();return a.f}};
+</script></body></html>
