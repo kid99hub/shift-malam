@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Shift Malam: Rumah Bermasalah</title>
-<!-- shift-malam-rumah-bermasalah-v7-menu-multi-properti -->
+<!-- shift-malam-rumah-bermasalah-v8-game-lengkap -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#050607">
 <meta name="apple-mobile-web-app-title" content="Shift Malam">
@@ -249,21 +249,217 @@ const PROPERTIES=[
     {file:"cam6-v06-nenek-bangku.jpg",mode:"nv",sosok:true},
     {file:"cam6-v07-lampu-mati.jpg",mode:"biasa",sosok:false},
     {file:"cam6-v08-tangan-kardus.jpg",mode:"nv",sosok:true}]}]},
- {id:"p02",nomor:"02",nama:"Rumah Kentang",kota:"Bandung",tersedia:false,
+ {id:"p02",nomor:"02",nama:"Rumah Kentang",kota:"Bandung",tersedia:true,
   gajiPokok:175000,bonusPerLaporan:10000,potonganSalah:25000,
-  memo:{fakta:"(diisi dari properti-02.md)",kisah:"(diisi dari properti-02.md)",tugas:"(diisi dari properti-02.md)"},
-  hookBerikut:"Berkas berikutnya sudah menunggu: PROPERTI 03 — RUMAH DARMO, SURABAYA. Supervisor tidak mau menjelaskan kenapa gajinya naik lagi.",
-  intro:{sfx:null,teks:"(diisi dari properti-02.md)"},supervisor:[],wajah:[],gagal:"",cams:[]},
- {id:"p03",nomor:"03",nama:"Rumah Darmo",kota:"Surabaya",tersedia:false,
+  memo:{fakta:"rumah kolonial 1908 ini lama kosong dan bau kentang rebus tiap malam. Penjaganya bilang itu cuma bunga tanaman ahli botani. Rumahnya sekarang sudah jadi tempat makan. Shift kamu di rumah sebelahnya yang masih kosong — denahnya sama.",
+        kisah:"tetangga bilang dulu ada anak kecil jatuh ke kuali kentang panas. Tidak ada buktinya. Tapi anak pirang berbaju putih masih sering terlihat di jendela, memegang boneka. Dan anjing hitam di halaman itu bukan punya siapa-siapa.",
+        tugas:"pantau 6 kamera sampai 05.00. Kalau ada yang berubah, tahan LAPOR di kamera itu. Sebagian hal hanya terlihat di mode malam NV, sebagian hanya tanpa. Kalau tercium bau kentang, periksa dapur dulu. Salah lapor 3 kali shift berakhir. Anomali yang dibiarkan lolos 3 kali juga."},
+  hookBerikut:"Pagi datang. Bau kentang hilang tepat jam lima. Di meja supervisor sudah ada berkas berikutnya: PROPERTI 03 — RUMAH DARMO, SURABAYA.",
+  intro:{sfx:null,teks:"Rumah kedua. Gajinya naik, alasannya jangan ditanya. Pantau enam kamera. Kalau ada anak kecil di jendela, itu bukan anak tetangga."},
+  supervisor:[
+    [30,null,"Kalau tercium bau kentang rebus, jangan lapar. Periksa kamera dapur."],
+    [92,null,"Boneka di kamar itu jangan dipindah-pindah. Dia yang pindah sendiri, itu urusanmu."],
+    [152,null,"Anjing hitam di halaman bukan punya rumah ini. Jangan dipanggil. Dia tidak suka dipanggil."],
+    [212,null,"Ini tidak kutulis di memo. Penjaga lama bilang kualinya terlalu kecil untuk anak. Dia tetap berhenti kerja sebulan kemudian."],
+    [256,null,"Sebentar lagi pagi. Kalau dengar anak menangis, jangan dijawab. Dia cuma mau ditemani sampai jam lima."],],
+  wajah:["p02-wajah-1.jpg","p02-wajah-2.jpg","p02-wajah-3.jpg","p02-wajah-4.jpg","p02-wajah-5.jpg"],
+  gagal:"p02-gagal.jpg",
+  cams:[
+   {name:"CAM 01 · TERAS",dasar:"p02-cam1-dasar.jpg",variants:[
+    {file:"p02-cam1-v01-kursi-goyang-berpindah.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam1-v02-pot-tanaman-pecah.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam1-v03-jejak-kaki-kecil-basah.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam1-v04-lampu-teras-mati.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam1-v05-boneka-di-kursi.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam1-v06-uap-dari-jendela.jpg",mode:"nv",sosok:false},
+    {file:"p02-cam1-v07-anak-di-jendela.jpg",mode:"nv",sosok:true},
+    {file:"p02-cam1-v08-anjing-hitam-di-tangga.jpg",mode:"nv",sosok:true}]},
+   {name:"CAM 02 · RUANG TAMU",dasar:"p02-cam2-dasar.jpg",variants:[
+    {file:"p02-cam2-v01-jam-dinding-hilang.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam2-v02-kursi-berpindah.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam2-v03-foto-keluarga-menghitam.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam2-v04-piano-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam2-v05-boneka-di-sofa.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam2-v06-cap-tangan-kecil-dinding.jpg",mode:"nv",sosok:false},
+    {file:"p02-cam2-v07-anak-di-belakang-sofa.jpg",mode:"nv",sosok:true},
+    {file:"p02-cam2-v08-anak-di-tirai.jpg",mode:"nv",sosok:true}]},
+   {name:"CAM 03 · DAPUR",dasar:"p02-cam3-dasar.jpg",variants:[
+    {file:"p02-cam3-v01-kuali-beruap.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam3-v02-kentang-berserakan.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam3-v03-keran-mengalir.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam3-v04-lemari-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam3-v05-kursi-terbalik.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam3-v06-jejak-kaki-kecil-tepung.jpg",mode:"nv",sosok:false},
+    {file:"p02-cam3-v07-anak-di-bawah-meja.jpg",mode:"nv",sosok:true},
+    {file:"p02-cam3-v08-wajah-anak-di-jendela.jpg",mode:"nv",sosok:true}]},
+   {name:"CAM 04 · KAMAR TIDUR",dasar:"p02-cam4-dasar.jpg",variants:[
+    {file:"p02-cam4-v01-boneka-berpindah-kasur.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam4-v02-lemari-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam4-v03-selimut-berantakan.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam4-v04-balok-mainan-berserakan.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam4-v05-cermin-tertutup-kain.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam4-v06-cap-tangan-kecil-dinding.jpg",mode:"nv",sosok:false},
+    {file:"p02-cam4-v07-anak-di-tepi-kasur.jpg",mode:"nv",sosok:true},
+    {file:"p02-cam4-v08-anak-di-lemari.jpg",mode:"nv",sosok:true}]},
+   {name:"CAM 05 · KAMAR MANDI",dasar:"p02-cam5-dasar.jpg",variants:[
+    {file:"p02-cam5-v01-keran-mengalir.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam5-v02-air-bak-keruh-merah.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam5-v03-gayung-terbalik.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam5-v04-jejak-kaki-kecil-basah.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam5-v05-boneka-di-bak.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam5-v06-cap-tangan-kecil-cermin.jpg",mode:"nv",sosok:false},
+    {file:"p02-cam5-v07-anak-di-cermin.jpg",mode:"nv",sosok:true},
+    {file:"p02-cam5-v08-anak-di-sudut.jpg",mode:"nv",sosok:true}]},
+   {name:"CAM 06 · HALAMAN / GARASI",dasar:"p02-cam6-dasar.jpg",variants:[
+    {file:"p02-cam6-v01-gerbang-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam6-v02-kardus-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam6-v03-pot-bunga-terbalik.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam6-v04-sepeda-terjatuh.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam6-v05-jejak-kaki-kecil-tanah.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam6-v06-lampu-halaman-mati.jpg",mode:"nv",sosok:false},
+    {file:"p02-cam6-v07-anjing-hitam-di-jalan-setapak.jpg",mode:"nv",sosok:true},
+    {file:"p02-cam6-v08-anak-di-antara-tanaman.jpg",mode:"nv",sosok:true}]}]},
+ {id:"p03",nomor:"03",nama:"Rumah Darmo",kota:"Surabaya",tersedia:true,
+  // Tangga seri: pokok 200rb (usul dokumen 350rb/15rb/35rb tidak dipakai agar konsisten 150/175/200/250; bonus+potongan tetap 10rb/25rb seperti properti lain)
   gajiPokok:200000,bonusPerLaporan:10000,potonganSalah:25000,
-  memo:{fakta:"(diisi dari properti-03.md)",kisah:"(diisi dari properti-03.md)",tugas:"(diisi dari properti-03.md)"},
-  hookBerikut:"Satu berkas terakhir musim ini: PROPERTI 04 — MENARA KOSONG, JAKARTA. Yang ini, kata supervisor, jangan dibaca memonya sendirian.",
-  intro:{sfx:null,teks:"(diisi dari properti-03.md)"},supervisor:[],wajah:[],gagal:"",cams:[]},
- {id:"p04",nomor:"04",nama:"Menara Kosong",kota:"Jakarta",tersedia:false,
+  memo:{fakta:"rumah besar di kawasan elit ini kosong sejak 1988, terbakar 1997, dan sekarang dipagar. Belasan tahun pertama kosong, tidak ada cerita apa-apa.",
+        kisah:"katanya kekayaan keluarga dulu dari pesugihan, tumbalnya nyawa tiap malam Jumat. Berhenti memberi, mereka kabur naik kapal — kapalnya tidak pernah sampai. Belum pernah terbukti.",
+        tugas:"pantau 6 kamera sampai 05.00. Kalau ada yang berubah, tahan LAPOR di kamera itu. Sebagian hal hanya terlihat di mode malam NV, sebagian hanya tanpa. Pindah kamera pakai panah tepi atau geser layar. Salah lapor 3 kali shift berakhir. Anomali yang dibiarkan lolos 3 kali juga."},
+  hookBerikut:"Pagi datang. Di meja supervisor sudah ada berkas berikutnya: PROPERTI 04 — MENARA KOSONG. Gajinya lebih besar. Alasannya tidak ditulis.",
+  intro:{sfx:null,teks:"Rumah ketiga. Kosong sejak delapan delapan. Pantau enam kamera. Kalau ada yang menagih, jangan kamu yang bayar."},
+  supervisor:[
+    [30,null,"Rumah ini kosong sejak delapan delapan. Yang menagih, tidak ikut pindah."],
+    [92,null,"Kalau ada nasi bungkus di teras, jangan dihitung. Jumlahnya selalu tujuh."],
+    [152,null,"Malam ini malam Jumat. Di memo tidak kutulis. Kamu tahu sendiri artinya."],
+    [212,null,"Yang besar itu tidak masuk lewat pintu. Jejaknya saja yang lewat."],
+    [256,null,"Sebentar lagi pagi. Kalau dia mengetuk dari dalam kaca, jangan dijawab."],],
+  wajah:["p03-wajah-1.jpg","p03-wajah-2.jpg","p03-wajah-3.jpg","p03-wajah-4.jpg","p03-wajah-5.jpg"],
+  gagal:"p03-gagal.jpg",
+  cams:[
+   {name:"CAM 01 · TERAS",dasar:"p03-cam1-dasar.jpg",variants:[
+    {file:"p03-cam1-v01-kursi-berpindah.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam1-v02-gerbang-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam1-v03-jejak-kaki-besar.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam1-v04-lampu-teras-mati.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam1-v05-tujuh-bungkus-nasi.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam1-v06-pintu-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam1-v07-genderuwo-gerbang.jpg",mode:"nv",sosok:true},
+    {file:"p03-cam1-v08-harimau-teras.jpg",mode:"nv",sosok:true}]},
+   {name:"CAM 02 · RUANG TAMU",dasar:"p03-cam2-dasar.jpg",variants:[
+    {file:"p03-cam2-v01-jam-hilang.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam2-v02-kursi-berpindah.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam2-v03-lukisan-menghitam.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam2-v04-tulisan-jumat.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam2-v05-pintu-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam2-v06-lampu-mati.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam2-v07-genderuwo-sofa.jpg",mode:"nv",sosok:true},
+    {file:"p03-cam2-v08-genderuwo-jendela.jpg",mode:"nv",sosok:true}]},
+   {name:"CAM 03 · DAPUR",dasar:"p03-cam3-dasar.jpg",variants:[
+    {file:"p03-cam3-v01-tujuh-piring-nasi.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam3-v02-kompor-menyala.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam3-v03-keran-mengalir.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam3-v04-lemari-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam3-v05-kursi-berpindah.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam3-v06-cap-tangan-jelaga.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam3-v07-genderuwo-dapur.jpg",mode:"nv",sosok:true},
+    {file:"p03-cam3-v08-wajah-jendela.jpg",mode:"nv",sosok:true}]},
+   {name:"CAM 04 · KAMAR TIDUR",dasar:"p03-cam4-dasar.jpg",variants:[
+    {file:"p03-cam4-v01-kasur-berantakan.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam4-v02-lemari-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam4-v03-cermin-retak.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam4-v04-tirai-jatuh.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam4-v05-laci-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam4-v06-jejak-kaki-besar.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam4-v07-genderuwo-tepi-kasur.jpg",mode:"nv",sosok:true},
+    {file:"p03-cam4-v08-genderuwo-sudut.jpg",mode:"nv",sosok:true}]},
+   {name:"CAM 05 · KAMAR MANDI",dasar:"p03-cam5-dasar.jpg",variants:[
+    {file:"p03-cam5-v01-keran-mengalir.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam5-v02-air-bak-merah.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam5-v03-gayung-terbalik.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam5-v04-jejak-kaki-besar.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam5-v05-cermin-jumat.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam5-v06-lampu-mati.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam5-v07-wajah-cermin.jpg",mode:"nv",sosok:true},
+    {file:"p03-cam5-v08-genderuwo-bak.jpg",mode:"nv",sosok:true}]},
+   {name:"CAM 06 · HALAMAN / GARASI",dasar:"p03-cam6-dasar.jpg",variants:[
+    {file:"p03-cam6-v01-gerbang-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam6-v02-kardus-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam6-v03-jejak-kaki-besar.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam6-v04-sepeda-jatuh.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam6-v05-lampu-mati.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam6-v06-kardus-roboh.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam6-v07-genderuwo-pohon.jpg",mode:"nv",sosok:true},
+    {file:"p03-cam6-v08-harimau-garasi.jpg",mode:"nv",sosok:true}]}]},
+ {id:"p04",nomor:"04",nama:"Menara Kosong",kota:"Jakarta",tersedia:true,
   gajiPokok:250000,bonusPerLaporan:10000,potonganSalah:25000,
-  memo:{fakta:"(diisi dari properti-04.md)",kisah:"(diisi dari properti-04.md)",tugas:"(diisi dari properti-04.md)"},
-  hookBerikut:"Shift terakhir musim ini selesai. Supervisor menutup berkasnya pelan-pelan, seperti takut ada yang ikut terbaca.",
-  intro:{sfx:null,teks:"(diisi dari properti-04.md)"},supervisor:[],wajah:[],gagal:"",cams:[]},
+  memo:{fakta:"menara kantor ini kosong belasan tahun karena sengketa pengelolaan. Klaim gedungnya miring sudah dibantah resmi. Yang miring cuma kabarnya.",
+        kisah:"petugas lama bilang ada perempuan berbaju merah di lantai tiga. Pernah minta diantar lift ke lantai empat belas. Sampai di atas, liftnya kosong. Belum pernah terbukti.",
+        tugas:"pantau 6 kamera sampai 05.00. Kalau ada yang berubah, tahan LAPOR di kamera itu. Sebagian hal hanya terlihat di mode malam NV, sebagian hanya tanpa. Pindah kamera pakai panah tepi atau geser layar. Salah lapor 3 kali shift berakhir. Anomali yang dibiarkan lolos 3 kali juga."},
+  hookBerikut:"Shift terakhir musim ini selesai. Supervisor menutup berkasnya pelan-pelan, seperti takut ada yang ikut terbaca. Di halaman terakhir ada namamu — dan satu kolom kosong berjudul MUSIM BERIKUTNYA.",
+  intro:{sfx:null,teks:"Menara ini kosong belasan tahun. Tugasmu cuma pantau enam kamera. Liftnya jangan dinaiki. Apa pun alasannya."},
+  supervisor:[
+    [30,null,"Kalau indikator lift bergerak sendiri, catat lantainya. Tiga dan empat belas, laporkan dua kali lebih cepat."],
+    [92,null,"Petugas sebelum kamu mengantar seseorang naik lift. Sampai di atas, liftnya kosong. Dia tidak pernah mau cerita sisanya."],
+    [152,null,"Kalau dari basement ada yang memanggil namamu, itu bukan aku. Aku tidak pernah memanggil dari bawah."],
+    [212,null,"Ini tidak kutulis di memo. Gedung ini tidak miring. Yang miring cuma kabarnya — dan kabar itu yang menjaga gedung ini tetap kosong."],
+    [256,null,"Sebentar lagi pagi. Kalau perempuan itu minta diantar turun, jangan dijawab. Dia sudah sampai. Dia selalu sampai."],],
+  wajah:["p04-wajah-1.jpg","p04-wajah-2.jpg","p04-wajah-3.jpg","p04-wajah-4.jpg","p04-wajah-5.jpg"],
+  gagal:"p04-gagal.jpg",
+  cams:[
+   {name:"CAM 01 · LOBI",dasar:"p04-cam1-dasar.jpg",variants:[
+    {file:"p04-cam1-v01-lift-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam1-v02-pot-tumbang.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam1-v03-jejak-kaki-basah.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam1-v04-perempuan-merah-di-lift.jpg",mode:"nv",sosok:true},
+    {file:"p04-cam1-v05-lampu-lobi-merah.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam1-v06-tangan-di-kaca.jpg",mode:"nv",sosok:false},
+    {file:"p04-cam1-v07-pintu-kaca-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam1-v08-orb-merah.jpg",mode:"nv",sosok:false}]},
+   {name:"CAM 02 · KORIDOR LANTAI 3",dasar:"p04-cam2-dasar.jpg",variants:[
+    {file:"p04-cam2-v01-keranda-depan-lift.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam2-v02-lift-terbuka-gelap.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam2-v03-pintu-kantor-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam2-v04-perempuan-merah-ujung-koridor.jpg",mode:"nv",sosok:true},
+    {file:"p04-cam2-v05-jejak-kaki-basah.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam2-v06-cakaran-dinding.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam2-v07-lampu-koridor-mati.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam2-v08-wajah-di-kaca-pintu.jpg",mode:"nv",sosok:false}]},
+   {name:"CAM 03 · KANTOR LANTAI 14",dasar:"p04-cam3-dasar.jpg",variants:[
+    {file:"p04-cam3-v01-kursi-berpindah.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam3-v02-monitor-menyala.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam3-v03-jendela-cahaya-merah.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam3-v04-perempuan-merah-di-jendela.jpg",mode:"nv",sosok:true},
+    {file:"p04-cam3-v05-kertas-berhamburan.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam3-v06-telepon-di-lantai.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam3-v07-kardus-jatuh.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam3-v08-rambut-langit-langit.jpg",mode:"nv",sosok:false}]},
+   {name:"CAM 04 · TANGGA DARURAT",dasar:"p04-cam4-dasar.jpg",variants:[
+    {file:"p04-cam4-v01-pintu-darurat-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam4-v02-jejak-kaki-basah.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam4-v03-lampu-tangga-mati.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam4-v04-perempuan-merah-di-tangga.jpg",mode:"nv",sosok:true},
+    {file:"p04-cam4-v05-cakaran-dinding.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam4-v06-air-mengalir-tangga.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam4-v07-tabung-pemadam-berpindah.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam4-v08-bayangan-di-dinding.jpg",mode:"nv",sosok:false}]},
+   {name:"CAM 05 · TOILET",dasar:"p04-cam5-dasar.jpg",variants:[
+    {file:"p04-cam5-v01-keran-mengalir.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam5-v02-air-merah-wastafel.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam5-v03-pintu-bilik-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam5-v04-wajah-di-cermin.jpg",mode:"nv",sosok:true},
+    {file:"p04-cam5-v05-jejak-kaki-basah.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam5-v06-cermin-berembun.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam5-v07-lampu-toilet-mati.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam5-v08-perempuan-merah-di-bilik.jpg",mode:"nv",sosok:true}]},
+   {name:"CAM 06 · BASEMENT",dasar:"p04-cam6-dasar.jpg",variants:[
+    {file:"p04-cam6-v01-lampu-mobil-menyala.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam6-v02-jejak-ban.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam6-v03-kerucut-di-tengah.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam6-v04-perempuan-merah-di-basement.jpg",mode:"nv",sosok:true},
+    {file:"p04-cam6-v05-lampu-basement-merah.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam6-v06-kardus-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam6-v07-jejak-kaki-basah.jpg",mode:"biasa",sosok:false},
+    {file:"p04-cam6-v08-tangan-di-pilar.jpg",mode:"nv",sosok:false}]}]},
 ];
 const PARAMS=new URLSearchParams(location.search);
 const UNLOCK_ALL=PARAMS.get('unlock')==='all'; // tes: ?unlock=all membuka kunci progres
@@ -552,7 +748,7 @@ setInterval(()=>{if(!playing)return;const m=gameMin();timeEl.textContent=fmt(m);
   // pity terjadwal: pemain jalur normal kena jumpscare +-3x/shift
   const el=(Date.now()-startT)/1000;
   [100,210,320].forEach((th,i)=>{if(el>th&&lensCount<i+1&&recorded>=1)lensScare()});
-  if(supIdx<PROP.supervisor.length&&m>=PROP.supervisor[supIdx][0]){voice(PROP.supervisor[supIdx][1]);toast(PROP.supervisor[supIdx][2]);supIdx++}
+  if(supIdx<PROP.supervisor.length&&m>=PROP.supervisor[supIdx][0]){if(PROP.supervisor[supIdx][1])voice(PROP.supervisor[supIdx][1]);toast(PROP.supervisor[supIdx][2]);supIdx++}
   if(m>=300)finish()},250);
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('dragstart',e=>e.preventDefault());
@@ -568,7 +764,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 window.__game={get state(){return{playing,cam,nv,recorded,wrong,missed,lensCount,lastHitMs,active:[...active.values()].map(a=>a.f),lastLensFile,lensFiles:PROP.wajah,variants:CAMS.reduce((n,c)=>n+c.variants.length,0),property:PROP.id,progress:JSON.parse(JSON.stringify(progress)),menuVisible:!document.getElementById('menu').classList.contains('hidden'),unlockAll:UNLOCK_ALL,cepat:CEPAT}},
  switchCam,report,fail,finish,forceLens:lensScare,selectProperty,showMenu,showSeriesEnd,isUnlocked:id=>isUnlocked(PROPERTIES.find(p=>p.id===id)),canPlay:id=>canPlay(PROPERTIES.find(p=>p.id===id)),
- properties:PROPERTIES.map(p=>({id:p.id,nomor:p.nomor,nama:p.nama,kota:p.kota,tersedia:p.tersedia,gajiPokok:p.gajiPokok,cams:p.cams.length,variants:p.cams.reduce((n,c)=>n+c.variants.length,0)})),
+ properties:PROPERTIES.map(p=>({id:p.id,nomor:p.nomor,nama:p.nama,kota:p.kota,tersedia:p.tersedia,gajiPokok:p.gajiPokok,bonusPerLaporan:p.bonusPerLaporan,potonganSalah:p.potonganSalah,cams:p.cams.length,variants:p.cams.reduce((n,c)=>n+c.variants.length,0),perCam:p.cams.map(c=>c.variants.length),wajah:p.wajah,gagal:p.gagal,supervisor:p.supervisor.length,intro:p.intro.teks,hook:p.hookBerikut,memo:p.memo})),
  seedSelesaiUntukTes(id,gaji){const p=PROPERTIES.find(x=>x.id===id);if(!p)return false;
    progress[id]={selesai:true,gajiTerbaik:gaji||p.gajiPokok,terakhir:gaji||p.gajiPokok};saveProgress();renderMenu();return true},
  forceAnomaly(ci,idx){const v=CAMS[ci].variants[idx||0];const a={cam:ci,f:v.file,mode:v.mode,sosok:!!v.sosok};active.set(ci,a);if(ci===cam)render();return a.f}};
