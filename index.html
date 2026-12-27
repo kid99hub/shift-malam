@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Shift Malam — Rumah Ambulans</title>
-<!-- shift-malam-game-penuh-jsp-rumah-ambulans-v4-bel-langka -->
+<!-- shift-malam-game-penuh-jsp-rumah-ambulans-v5-jumpscare-variatif-teks-jelas -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#050607">
 <link rel="apple-touch-icon" href="icon-192.png">
@@ -37,13 +37,13 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Co
 #nvbtn.on{background:rgba(46,110,52,.75);border-color:#9fe8a8;color:#eaffea}
 #lapor{position:relative;width:clamp(64px,12vh,88px);height:clamp(64px,12vh,88px);border-radius:50%;border:none;padding:0;background:conic-gradient(#c93a2e calc(var(--p,0)*1turn),rgba(255,255,255,.28) 0)}
 #lapor .inner{position:absolute;inset:5px;border-radius:50%;background:rgba(12,10,8,.72);display:flex;flex-direction:column;align-items:center;justify-content:center;color:#f5eedd;font-family:system-ui,sans-serif;font-size:clamp(10px,1.7vw,14px);letter-spacing:.1em;line-height:1.25}
-#lapor .inner small{font-size:.68em;letter-spacing:.18em;color:#cbbd8f}
+#lapor .inner small{font-size:.68em;letter-spacing:.18em;color:#e8d9a8}
 #rotatehint{display:none}
 @media (orientation:portrait){#rotatehint{display:block;position:fixed;left:50%;top:14px;transform:translateX(-50%);z-index:9;background:rgba(0,0,0,.75);color:#f0ead0;font-family:system-ui,sans-serif;font-size:13px;padding:8px 14px;border-radius:20px;letter-spacing:.06em;pointer-events:none}}
-.dim{opacity:.25}
+.dim{opacity:.38}
 .screen{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:14px;background:rgba(0,0,0,.9);text-align:center;padding:22px;z-index:5;overflow-y:auto}
 .screen h1{font-size:clamp(20px,5vw,38px);letter-spacing:.22em;font-weight:normal}
-.screen p{max-width:620px;line-height:1.6;font-size:clamp(12px,2.6vw,16px);color:#aeb8ae;text-align:left}
+.screen p{max-width:620px;line-height:1.6;font-size:clamp(13px,2.6vw,16px);color:#d5ddd2;text-align:left}
 .screen p b{color:#e8f0e8}
 .hidden{display:none!important}
 #slip{background:#e8e4d8;color:#1c1c1c;padding:24px 32px;min-width:min(86vw,400px);text-align:left;line-height:1.85;font-size:15px;box-shadow:0 8px 40px #000}
@@ -59,11 +59,15 @@ html,body{width:100%;height:100%;background:#000;overflow:hidden;font-family:"Co
 .glitchhud{animation:gh .08s steps(2) infinite}
 @keyframes gh{0%{transform:translate(2px,0);opacity:.6}50%{transform:translate(-3px,1px);opacity:1}100%{transform:translate(1px,-1px)}}
 #toast{position:absolute;top:16%;right:3.5%;max-width:min(72vw,340px);background:rgba(6,10,6,.85);border:1px solid rgba(207,216,207,.4);padding:10px 14px;font-size:clamp(11px,2.4vw,15px);line-height:1.5;z-index:4;transition:opacity .6s}
-#toast small{color:#8fa08f;letter-spacing:.15em}
+#toast small{color:#b9cbb4;letter-spacing:.15em}
 #tut{position:absolute;left:50%;bottom:18%;transform:translateX(-50%);background:rgba(6,10,6,.92);border:1px solid #d8c860;color:#f0ead0;padding:12px 18px;font-size:clamp(12px,2.6vw,16px);line-height:1.55;z-index:7;max-width:min(88vw,520px);text-align:center}
 .pulse{animation:pl 1s ease-in-out infinite;outline:2px solid #d8c860}
 @keyframes pl{50%{outline-color:transparent}}
 a{color:#9fd8a8}
+#slip p{color:#33302a;font-size:13px;line-height:1.65}
+#slip a{color:#1d6b34;font-weight:bold}
+.screen button{background:#141a14;color:#f0ead0;border:1.5px solid #d8c860;padding:12px 26px;font-family:inherit;font-size:clamp(13px,2.8vw,16px);letter-spacing:.14em;cursor:pointer}
+.screen button:active{background:#d8c860;color:#141a14}
 </style></head><body>
 <div id="stage"><div id="feedwrap">
 <img id="feed" src="assets/cam1-dasar.jpg" draggable="false">
@@ -93,7 +97,7 @@ Gaji pokok Rp150.000 + Rp10.000 per anomali tercatat.</p>
 <button id="start">MULAI SHIFT</button>
 <button id="tutbtn">TUTORIAL SINGKAT</button>
 <button id="installbtn" class="hidden">⬇ PASANG APLIKASI</button>
-<p style="font-size:12px;text-align:center">Pasang: buka link ini langsung di Chrome → menu ⋮ → Pasang aplikasi.<br>Sponsor: Kopi Senja · Teh Melati Rumah</p>
+<p style="font-size:13px;text-align:center;color:#c3cec0">Pasang: buka link ini langsung di Chrome → menu ⋮ → Pasang aplikasi.<br>Sponsor: Kopi Senja · Teh Melati Rumah</p>
 </div>
 
 <div class="screen hidden" id="end"><div id="slip"></div>
@@ -161,10 +165,11 @@ const SUP=[
  [256,"sup-0416","Sebentar lagi pagi. Apa pun yang mengetuk, jangan dijawab. Ketiga kalinya, jangan."],
 ];
 const feed=document.getElementById('feed'),score=document.getElementById('score'),timeEl=document.getElementById('time'),camEl=document.getElementById('cam');
-let cam=0,nv=false,recorded=0,wrong=0,missed=0,playing=false,startT=0,lensCount=0,lastHitMs=null,timers=[],active=new Map(),used=new Set(),supIdx=0,idleT=null,tutStep=-1;
+let cam=0,nv=false,recorded=0,wrong=0,missed=0,playing=false,startT=0,lensCount=0,lastLensAt=0,lastLensFile="",lastHitMs=null,timers=[],active=new Map(),used=new Set(),supIdx=0,idleT=null,tutStep=-1;
 const SHIFT_MS=8*60*1000; // 00.00-05.00 dalam 8 menit nyata
-// preload wajah pilihan Jeffrey 7 + 12
-["wajah-lensa-7.jpg","gagal-12.jpg"].concat(CAMS.map(c=>c.base)).forEach(f=>{const i=new Image();i.src="assets/"+f;if(i.decode)i.decode().catch(()=>{})});
+// preload wajah lensa: 7 pilihan Jeffrey + 4 varian sejenis (8-11), gagal 12 tetap
+const LENS=["wajah-lensa-7.jpg","wajah-lensa-8.jpg","wajah-lensa-9.jpg","wajah-lensa-10.jpg","wajah-lensa-11.jpg"];
+LENS.concat(["gagal-12.jpg"]).concat(CAMS.map(c=>c.base)).forEach(f=>{const i=new Image();i.src="assets/"+f;if(i.decode)i.decode().catch(()=>{})});
 const hitAudio={};["hit-jeritan","hit-serangan"].forEach(n=>{hitAudio[n]=new Audio("assets/"+n+".mp3");hitAudio[n].preload="auto";hitAudio[n].load()});
 function hit(n){try{const a=hitAudio[n];a.currentTime=0;a.volume=1;a.play().catch(()=>{})}catch(e){}}
 const audio={};let rain=null;
@@ -188,11 +193,15 @@ function scrambleClock(ms){const end=Date.now()+ms;const iv=setInterval(()=>{tim
  document.querySelectorAll('.hud').forEach(h=>h.classList.add('glitchhud'));
  setTimeout(()=>document.querySelectorAll('.hud').forEach(h=>h.classList.remove('glitchhud')),ms)}
 function lensScare(){
-  if(lensCount>=2||!playing)return false;
-  lensCount++;const black=document.getElementById('black');black.style.opacity=0;
+  if(lensCount>=4||!playing)return false;
+  if(Date.now()-lastLensAt<40000)return false; // jeda min 40 dtk, tidak spam
+  lensCount++;lastLensAt=Date.now();
+  const pool=LENS.filter(f=>f!==lastLensFile);
+  lastLensFile=pool[Math.floor(Math.random()*pool.length)];
+  const black=document.getElementById('black');black.style.opacity=0;
   const t0=performance.now();
   if(rain)rain.volume=0;
-  feed.src="assets/wajah-lensa-7.jpg";feed.classList.add('lenshit');
+  feed.src="assets/"+lastLensFile;feed.classList.add('lenshit');
   hit("hit-jeritan");scrambleClock(1100);
   if(navigator.vibrate)navigator.vibrate([220,25,320,25,480]);
   requestAnimationFrame(()=>{lastHitMs=Math.round((performance.now()-t0)*10)/10});
@@ -202,9 +211,13 @@ function lensScare(){
   return true;
 }
 function maybeLens(){
-  // langka: hanya bila anomali sosok aktif terlihat di kamera ini, maks 2x/shift
+  // sosok aktif terlihat di kamera ini saat pindah kamera/NV: peluang 60%,
+  // maks 4x/shift, jeda 40 dtk. Pity: >110 dtk tanpa jumpscare & sudah
+  // 2 laporan -> kesempatan sosok berikutnya pasti kena.
   const a=active.get(cam);
-  if(a&&a.sosok&&a.mode===(nv?"nv":"biasa")&&recorded>=1&&lensCount<2&&Math.random()<.45)lensScare();
+  if(!(a&&a.sosok&&a.mode===(nv?"nv":"biasa")&&recorded>=1))return;
+  const pity=recorded>=2&&Date.now()-Math.max(lastLensAt,startT)>110000;
+  if(pity||Math.random()<.6)lensScare();
 }
 function switchCam(c){if(!playing)return;cam=c;wake();render();maybeLens();tutAdvance('cam')}
 const dots=document.getElementById('dots');
@@ -234,6 +247,9 @@ function spawn(){
       used.add(a.f);active.set(a.cam,a);
       const i=new Image();i.src="assets/"+a.f;
       if(a.cam===cam)render();
+      if(a.sosok&&a.cam===cam&&a.mode===(nv?"nv":"biasa")&&recorded>=1&&Math.random()<.35){
+        later(()=>{if(playing&&active.get(a.cam)===a&&cam===a.cam&&a.mode===(nv?"nv":"biasa"))lensScare()},1500+Math.random()*2500);
+      }
       if(Math.random()<.5)snd(["ketukan","derit","langkah","cekikikan","tetesan"][Math.floor(Math.random()*5)],.7);
       a.expire=setTimeout(()=>{if(!playing||active.get(a.cam)!==a)return;
         active.delete(a.cam);missed++;hud();if(a.cam===cam)render();
@@ -284,6 +300,8 @@ function fail(reason){
 }
 function finish(){if(!playing)return;playing=false;clearTimers();showSlip(true)}
 function showSlip(ok,reason){
+  document.getElementById('tut').classList.add('hidden');
+  document.getElementById('toast').classList.add('hidden');
   const gaji=ok?150000+recorded*10000-wrong*25000:0;
   document.getElementById('slip').innerHTML=
    `<h2>SLIP GAJI — SHIFT MALAM</h2>
@@ -295,7 +313,7 @@ function showSlip(ok,reason){
     <div class="row"><span>Bonus laporan</span><span>Rp${(recorded*10000).toLocaleString('id-ID')}</span></div>
     <div class="row"><span>Potongan</span><span>-Rp${(wrong*25000).toLocaleString('id-ID')}</span></div>
     <div class="row" style="border-top:1px dashed #888;margin-top:8px;padding-top:8px"><b>Dibawa pulang</b><b>Rp${gaji.toLocaleString('id-ID')}</b></div>
-    <p style="text-align:center;margin-top:10px;font-size:12px">${ok?"Pagi datang. Di meja supervisor sudah ada berkas berikutnya: PROPERTI 02 — RUMAH KENTANG. Gajinya lebih besar. Alasannya tidak ditulis.":(reason||"Kamera tidak lagi menjawab.")}<br>
+    <p style="text-align:center;margin-top:10px">${ok?"Pagi datang. Di meja supervisor sudah ada berkas berikutnya: PROPERTI 02 — RUMAH KENTANG. Gajinya lebih besar. Alasannya tidak ditulis.":(reason||"Kamera tidak lagi menjawab.")}<br>
     Catatan lembaga: fakta dan kisah beredar dipisah di memo. Nama dan alamat disamarkan.<br>
     Sponsor: Kopi Senja · Teh Melati Rumah · <a href="https://saweria.co/jferdinand1782" target="_blank">Saweria</a></p>`;
   document.getElementById('end').classList.remove('hidden');
@@ -316,7 +334,7 @@ function tutShow(){
 }
 function tutAdvance(kind){if(tutStep>=0&&TUT[tutStep]&&TUT[tutStep][1]===kind){tutStep++;tutShow()}}
 function start(withTut){
-  recorded=0;wrong=0;missed=0;cam=0;nv=false;lensCount=0;supIdx=0;used=new Set();active.clear();
+  recorded=0;wrong=0;missed=0;cam=0;nv=false;lensCount=0;lastLensAt=0;lastLensFile="";supIdx=0;used=new Set();active.clear();
   feed.classList.remove('nv','lenshit');
   document.getElementById('failimg').classList.add('hidden');
   document.getElementById('brief').classList.add('hidden');
@@ -337,6 +355,9 @@ document.getElementById('start').onclick=()=>start(false);
 document.getElementById('tutbtn').onclick=()=>start(true);
 document.getElementById('again').onclick=()=>start(false);
 setInterval(()=>{if(!playing)return;const m=gameMin();timeEl.textContent=fmt(m);
+  // pity terjadwal: pemain jalur normal kena jumpscare +-3x/shift
+  const el=(Date.now()-startT)/1000;
+  [100,210,320].forEach((th,i)=>{if(el>th&&lensCount<i+1&&recorded>=1)lensScare()});
   if(supIdx<SUP.length&&m>=SUP[supIdx][0]){voice(SUP[supIdx][1]);toast(SUP[supIdx][2]);supIdx++}
   if(m>=300)finish()},250);
 document.addEventListener('contextmenu',e=>e.preventDefault());
@@ -351,7 +372,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
     if(hadController&&!sessionStorage.getItem('sm-sw-reloaded')){
       sessionStorage.setItem('sm-sw-reloaded','1');location.reload()}});
   navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
-window.__game={get state(){return{playing,cam,nv,recorded,wrong,missed,lensCount,lastHitMs,active:[...active.values()].map(a=>a.f),variants:CAMS.reduce((n,c)=>n+c.variants.length,0)}},
+window.__game={get state(){return{playing,cam,nv,recorded,wrong,missed,lensCount,lastHitMs,active:[...active.values()].map(a=>a.f),lastLensFile,lensFiles:LENS,variants:CAMS.reduce((n,c)=>n+c.variants.length,0)}},
  switchCam,report,fail,finish,forceLens:lensScare,
  forceAnomaly(ci,idx){const v=CAMS[ci].variants[idx||0];const a={cam:ci,f:v[0],mode:v[1],sosok:/sosok|nenek|wajah|tangan|rambut/.test(v[0])};active.set(ci,a);if(ci===cam)render();return a.f}};
 </script></body></html>
