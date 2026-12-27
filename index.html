@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Shift Malam: Rumah Bermasalah</title>
-<!-- shift-malam-rumah-bermasalah-v9-supervisor-p02-p04 -->
+<!-- shift-malam-rumah-bermasalah-v10-ide-leia-lukisan-panggilan -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#050607">
 <meta name="apple-mobile-web-app-title" content="Shift Malam">
@@ -126,7 +126,7 @@ a{color:#9fd8a8}
 <button id="installbtn" class="hidden">⬇ PASANG SHIFT MALAM</button>
 </div>
 <p class="kaki">Selesaikan satu properti untuk membuka berkas berikutnya. Progres tersimpan di perangkat ini.<br>
-Pasang: buka link ini langsung di Chrome → menu ⋮ → Pasang aplikasi.<br>Sponsor: Kopi Senja · Teh Melati Rumah</p>
+Pasang: buka link ini langsung di Chrome → menu ⋮ → Pasang aplikasi.<br>Sponsor: Kopi Senja · Teh Melati Rumah<br>Ide anomali lukisan &amp; suara panggilan: Leia</p>
 </div>
 
 <div class="screen hidden" id="brief">
@@ -137,7 +137,7 @@ Pasang: buka link ini langsung di Chrome → menu ⋮ → Pasang aplikasi.<br>Sp
 <button id="tutbtn">TUTORIAL SINGKAT</button>
 <button id="backbtn">‹ MENU</button>
 </div>
-<p style="font-size:13px;text-align:center;color:#d3dccf">Sponsor: Kopi Senja · Teh Melati Rumah</p>
+<p style="font-size:13px;text-align:center;color:#d3dccf">Sponsor: Kopi Senja · Teh Melati Rumah<br>Ide anomali lukisan &amp; suara panggilan: Leia</p>
 </div>
 
 <div class="screen hidden" id="end"><div id="slip"></div>
@@ -212,7 +212,9 @@ const PROPERTIES=[
     {file:"cam2-v09-orb.jpg",mode:"nv",sosok:false},
     {file:"cam2-v10-tv-static.jpg",mode:"biasa",sosok:false},
     {file:"cam2-v11-foto-menghitam.jpg",mode:"biasa",sosok:false},
-    {file:"cam2-v12-sosok-berdiri.jpg",mode:"nv",sosok:true}]},
+    {file:"cam2-v12-sosok-berdiri.jpg",mode:"nv",sosok:true},
+    {file:"cam2-v13-lukisan-menatap.jpg",mode:"biasa",sosok:false},
+    {file:"cam2-v14-keluar-lukisan.jpg",mode:"biasa",sosok:true}]},
    {name:"CAM 03 — DAPUR",dasar:"cam3-dasar.jpg",variants:[
     {file:"cam3-v01-galon-terbalik.jpg",mode:"biasa",sosok:false},
     {file:"cam3-v02-keran-mengalir.jpg",mode:"biasa",sosok:false},
@@ -282,7 +284,9 @@ const PROPERTIES=[
     {file:"p02-cam2-v05-boneka-di-sofa.jpg",mode:"biasa",sosok:false},
     {file:"p02-cam2-v06-cap-tangan-kecil-dinding.jpg",mode:"nv",sosok:false},
     {file:"p02-cam2-v07-anak-di-belakang-sofa.jpg",mode:"nv",sosok:true},
-    {file:"p02-cam2-v08-anak-di-tirai.jpg",mode:"nv",sosok:true}]},
+    {file:"p02-cam2-v08-anak-di-tirai.jpg",mode:"nv",sosok:true},
+    {file:"p02-cam2-v09-lukisan-menatap.jpg",mode:"biasa",sosok:false},
+    {file:"p02-cam2-v10-keluar-lukisan.jpg",mode:"biasa",sosok:true}]},
    {name:"CAM 03 · DAPUR",dasar:"p02-cam3-dasar.jpg",variants:[
     {file:"p02-cam3-v01-kuali-beruap.jpg",mode:"biasa",sosok:false},
     {file:"p02-cam3-v02-kentang-berserakan.jpg",mode:"biasa",sosok:false},
@@ -353,7 +357,9 @@ const PROPERTIES=[
     {file:"p03-cam2-v05-pintu-terbuka.jpg",mode:"biasa",sosok:false},
     {file:"p03-cam2-v06-lampu-mati.jpg",mode:"biasa",sosok:false},
     {file:"p03-cam2-v07-genderuwo-sofa.jpg",mode:"nv",sosok:true},
-    {file:"p03-cam2-v08-genderuwo-jendela.jpg",mode:"nv",sosok:true}]},
+    {file:"p03-cam2-v08-genderuwo-jendela.jpg",mode:"nv",sosok:true},
+    {file:"p03-cam2-v09-lukisan-menatap.jpg",mode:"biasa",sosok:false},
+    {file:"p03-cam2-v10-keluar-lukisan.jpg",mode:"biasa",sosok:true}]},
    {name:"CAM 03 · DAPUR",dasar:"p03-cam3-dasar.jpg",variants:[
     {file:"p03-cam3-v01-tujuh-piring-nasi.jpg",mode:"biasa",sosok:false},
     {file:"p03-cam3-v02-kompor-menyala.jpg",mode:"biasa",sosok:false},
@@ -562,7 +568,7 @@ function spawn(){
       if(a.sosok&&a.cam===cam&&a.mode===(nv?"nv":"biasa")&&recorded>=1&&Math.random()<.35){
         later(()=>{if(playing&&active.get(a.cam)===a&&cam===a.cam&&a.mode===(nv?"nv":"biasa"))lensScare()},1500+Math.random()*2500);
       }
-      if(Math.random()<.5)snd(["ketukan","derit","langkah","cekikikan","tetesan"][Math.floor(Math.random()*5)],.7);
+      if(a.sosok&&Math.random()<.35)snd(Math.random()<.5?"panggilan-1":"panggilan-2",.55);else if(Math.random()<.5)snd(["ketukan","derit","langkah","cekikikan","tetesan"][Math.floor(Math.random()*5)],.7);
       a.expire=setTimeout(()=>{if(!playing||active.get(a.cam)!==a)return;
         active.delete(a.cam);missed++;hud();if(a.cam===cam)render();
         if(missed>=3)fail("Yang ketiga tidak lagi di dalam rumah.");
@@ -733,7 +739,7 @@ function start(withTut){
   tutStep=withTut?0:-1;tutShow();
   later(spawn,CEPAT?600:18000+Math.random()*8000); // baseline membosankan dulu
   (function amb(){if(!playing)return;
-    if(Math.random()<.5)snd(["ketukan","derit","tetesan","tokek","cicak","motor"][Math.floor(Math.random()*6)],.35);
+    const r=Math.random();if(r<.06)snd(Math.random()<.5?"panggilan-1":"panggilan-2",.4);else if(r<.5)snd(["ketukan","derit","tetesan","tokek","cicak","motor"][Math.floor(Math.random()*6)],.35);
     later(amb,35000+Math.random()*35000)})();
 }
 document.getElementById('start').onclick=()=>start(false);
