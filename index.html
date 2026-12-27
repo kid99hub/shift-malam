@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Shift Malam: Rumah Bermasalah</title>
-<!-- shift-malam-game-penuh-jsp-rumah-ambulans-v6-nama-seri -->
+<!-- shift-malam-rumah-bermasalah-v7-menu-multi-properti -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#050607">
 <meta name="apple-mobile-web-app-title" content="Shift Malam">
@@ -70,6 +70,33 @@ a{color:#9fd8a8}
 #slip a{color:#1d6b34;font-weight:bold}
 .screen button{background:#141a14;color:#f0ead0;border:1.5px solid #d8c860;padding:12px 26px;font-family:inherit;font-size:clamp(13px,2.8vw,16px);letter-spacing:.14em;cursor:pointer}
 .screen button:active{background:#d8c860;color:#141a14}
+/* menu utama seri + penutup seri: lembaga serius gelap, teks kontras jelas */
+#menu{justify-content:flex-start;padding-top:2.2%;gap:10px}
+#menu .lembaga{font-size:clamp(10px,1.8vw,13px);letter-spacing:.34em;color:#c9d4c5;text-align:center}
+#menu h1{font-size:clamp(22px,4.6vw,40px);letter-spacing:.16em;color:#f4f1e4;text-align:center;line-height:1.25}
+#menu h1 small{display:block;font-size:.52em;letter-spacing:.3em;color:#e8c860;margin-top:6px}
+#proplist{display:flex;flex-direction:column;gap:7px;width:min(92vw,720px)}
+.prop{display:flex;align-items:center;gap:16px;text-align:left;background:rgba(16,20,16,.92);border:1px solid rgba(216,200,96,.45);color:#f0ead0;padding:8px 18px;font-family:inherit;cursor:pointer;width:100%}
+.prop .no{font-size:clamp(20px,3.6vw,30px);letter-spacing:.08em;color:#e8c860;min-width:2.2em}
+.prop .info{flex:1;line-height:1.45}
+.prop .nama{font-size:clamp(14px,2.6vw,19px);letter-spacing:.12em;color:#f6f3e8}
+.prop .kota{font-size:clamp(11px,2vw,13px);letter-spacing:.22em;color:#c9d4c5}
+.prop .meta{text-align:right;line-height:1.5;font-size:clamp(11px,2vw,13px);color:#dfe6da;letter-spacing:.06em}
+.prop .status{font-weight:bold;letter-spacing:.14em}
+.prop.terbuka{border-color:#d8c860}
+.prop.terbuka:hover,.prop.terbuka:active{background:#232b1e}
+.prop.selesai .status{color:#9fe8a8}
+.prop.terkunci{opacity:.82;cursor:default;border-color:rgba(190,198,188,.4)}
+.prop.terkunci .no{color:#aeb8aa}
+.prop.terkunci .status{color:#e8c860}
+#menu .kaki{font-size:12px;text-align:center;color:#d3dccf;line-height:1.5}
+#seriend .sertifikat{background:#e8e4d8;color:#1c1c1c;padding:26px 34px;min-width:min(88vw,460px);text-align:center;line-height:1.8;font-size:15px;box-shadow:0 8px 40px #000}
+#seriend .sertifikat h2{letter-spacing:.2em;font-size:18px;border-bottom:1px dashed #888;padding-bottom:8px;margin-bottom:10px}
+#seriend .sertifikat .row{display:flex;justify-content:space-between;gap:20px;text-align:left}
+#seriend .sertifikat p b{color:#1c1c1c}
+#seriend .sertifikat p{color:#33302a;font-size:13.5px;text-align:center;max-width:none}
+.btnrow{display:flex;gap:12px;flex-wrap:wrap;justify-content:center}
+
 </style></head><body>
 <div id="stage"><div id="feedwrap">
 <img id="feed" src="assets/cam1-dasar.jpg" draggable="false">
@@ -89,89 +116,173 @@ a{color:#9fd8a8}
 <img id="failimg" class="hidden" src="assets/gagal-12.jpg" draggable="false">
 <div id="black"></div><div id="flash"></div>
 
-<div class="screen" id="brief">
-<h1>SHIFT MALAM</h1>
-<p><b>PROPERTI 01 — RUMAH AMBULANS, BANDUNG</b><br>
-<b>FAKTA:</b> ambulans tua di rumah ini dijual dan dipindahkan tahun 2016. Seharusnya tidak pernah pulang lagi.<br>
-<b>KISAH BEREDAR:</b> tetangga bilang ambulans itu kadang pulang sendiri tengah malam, tanpa sopir. Belum pernah terbukti.<br>
-<b>TUGASMU:</b> pantau 6 kamera sampai 05.00. Kalau ada yang berubah, tahan <b>LAPOR</b> di kamera itu. Sebagian hal hanya terlihat di mode malam <b>NV</b>, sebagian hanya tanpa. Pindah kamera pakai panah tepi atau geser layar. Salah lapor 3 kali shift berakhir. Anomali yang dibiarkan lolos 3 kali juga.<br>
-Gaji pokok Rp150.000 + Rp10.000 per anomali tercatat.</p>
+
+<div class="screen" id="menu">
+<div class="lembaga">LEMBAGA PENGAWAS PROPERTI BERMASALAH</div>
+<h1>SHIFT MALAM<small>RUMAH BERMASALAH</small></h1>
+<div id="proplist"></div>
+<div class="btnrow">
+<button id="seriendbtn" class="hidden">PENUTUP SERI</button>
+<button id="installbtn" class="hidden">⬇ PASANG SHIFT MALAM</button>
+</div>
+<p class="kaki">Selesaikan satu properti untuk membuka berkas berikutnya. Progres tersimpan di perangkat ini.<br>
+Pasang: buka link ini langsung di Chrome → menu ⋮ → Pasang aplikasi.<br>Sponsor: Kopi Senja · Teh Melati Rumah</p>
+</div>
+
+<div class="screen hidden" id="brief">
+<h1 id="brieftitle" style="font-size:clamp(18px,4vw,30px)">MEMO SHIFT</h1>
+<p id="memotext"></p>
+<div class="btnrow">
 <button id="start">MULAI SHIFT</button>
 <button id="tutbtn">TUTORIAL SINGKAT</button>
-<button id="installbtn" class="hidden">⬇ PASANG SHIFT MALAM</button>
-<p style="font-size:13px;text-align:center;color:#c3cec0">Pasang: buka link ini langsung di Chrome → menu ⋮ → Pasang aplikasi.<br>Sponsor: Kopi Senja · Teh Melati Rumah</p>
+<button id="backbtn">‹ MENU</button>
+</div>
+<p style="font-size:13px;text-align:center;color:#d3dccf">Sponsor: Kopi Senja · Teh Melati Rumah</p>
 </div>
 
 <div class="screen hidden" id="end"><div id="slip"></div>
-<button id="again">SHIFT LAGI</button></div>
+<div class="btnrow">
+<button id="nextprop" class="hidden">PROPERTI BERIKUTNYA ›</button>
+<button id="again">SHIFT LAGI — PILIH PROPERTI</button>
+</div></div>
+
+<div class="screen hidden" id="seriend"><div class="sertifikat" id="sertifikat"></div>
+<div class="btnrow">
+<button id="seriagain">MAIN LAGI PROPERTI 04</button>
+<button id="serimenu">KEMBALI KE MENU</button>
+</div></div>
 </div></div>
 <script>
 const SFX="https://shift-malam-ten.vercel.app/assets/sfx/";
-const CAMS=[
- {name:"CAM 01 · TERAS",base:"cam1-dasar.jpg",variants:[
-  ["cam1-v01-kursi-berpindah.jpg","biasa"],
-  ["cam1-v02-gerbang-terbuka.jpg","biasa"],
-  ["cam1-v03-jejak-kaki-basah.jpg","biasa"],
-  ["cam1-v04-perempuan-rambut-panjang.jpg","nv"],
-  ["cam1-v05-ambulans-tua.jpg","biasa"],
-  ["cam1-v06-tangan-di-kaca.jpg","nv"],
-  ["cam1-v07-lampu-teras-mati.jpg","biasa"],
-  ["cam1-v08-nenek-di-kursi.jpg","nv"]]},
- {name:"CAM 02 — RUANG TAMU",base:"cam2-dasar.jpg",variants:[
-  ["cam2-v01-jam-hilang.jpg","biasa"],["cam2-v02-kursi-berpindah.jpg","biasa"],["cam2-v03-boneka.jpg","biasa"],
-  ["cam2-v04-sosok-duduk.jpg","nv"],["cam2-v05-tangan-kaca.jpg","nv"],["cam2-v06-darah-dinding.jpg","biasa"],
-  ["cam2-v07-pintu-terbuka.jpg","biasa"],["cam2-v08-tulisan-dinding.jpg","biasa"],["cam2-v09-orb.jpg","nv"],
-  ["cam2-v10-tv-static.jpg","biasa"],["cam2-v11-foto-menghitam.jpg","biasa"],["cam2-v12-sosok-berdiri.jpg","nv"]]},
- {name:"CAM 03 — DAPUR",base:"cam3-dasar.jpg",variants:[
-  ["cam3-v01-galon-terbalik.jpg","biasa"],
-  ["cam3-v02-keran-mengalir.jpg","biasa"],
-  ["cam3-v03-lemari-terbuka.jpg","biasa"],
-  ["cam3-v04-rambut-langit-langit.jpg","nv"],
-  ["cam3-v05-kursi-berpindah.jpg","biasa"],
-  ["cam3-v06-sosok-sudut.jpg","nv"],
-  ["cam3-v07-darah-dinding.jpg","biasa"],
-  ["cam3-v08-wajah-jendela.jpg","nv"]]},
- {name:"CAM 04 — KAMAR TIDUR",base:"cam4-dasar.jpg",variants:[
-  ["cam4-v01-sajadah-terangkat.jpg","biasa"],
-  ["cam4-v02-lemari-terbuka.jpg","biasa"],
-  ["cam4-v03-kasur-berantakan.jpg","biasa"],
-  ["cam4-v04-perempuan-tepi-kasur.jpg","nv"],
-  ["cam4-v05-cermin-berwajah.jpg","nv"],
-  ["cam4-v06-boneka-kasur.jpg","biasa"],
-  ["cam4-v07-cakaran-dinding.jpg","biasa"],
-  ["cam4-v08-nenek-sudut.jpg","nv"]]},
- {name:"CAM 05 — KAMAR MANDI",base:"cam5-dasar.jpg",variants:[
-  ["cam5-v01-keran-mengalir.jpg","biasa"],
-  ["cam5-v02-air-keruh-merah.jpg","biasa"],
-  ["cam5-v03-gayung-terbalik.jpg","biasa"],
-  ["cam5-v04-wajah-cermin.jpg","nv"],
-  ["cam5-v05-jejak-kaki-basah.jpg","biasa"],
-  ["cam5-v06-rambut-langit-langit.jpg","nv"],
-  ["cam5-v07-darah-dinding.jpg","biasa"],
-  ["cam5-v08-sosok-sudut.jpg","nv"]]},
- {name:"CAM 06 — GARASI",base:"cam6-dasar.jpg",variants:[
-  ["cam6-v01-kardus-terbuka.jpg","biasa"],
-  ["cam6-v02-gerbang-terbuka.jpg","biasa"],
-  ["cam6-v03-jejak-ban.jpg","biasa"],
-  ["cam6-v04-sosok-gerbang.jpg","nv"],
-  ["cam6-v05-ambulans-tua.jpg","biasa"],
-  ["cam6-v06-nenek-bangku.jpg","nv"],
-  ["cam6-v07-lampu-mati.jpg","biasa"],
-  ["cam6-v08-tangan-kardus.jpg","nv"]]},
+/* ============================================================
+   DATA PROPERTI — format untuk mengisi P02/P03/P04 dari
+   properti-0X.md + aset game/assets/p0X-*.jpg.
+   Satu entri per properti:
+   {
+     id:"p02", nomor:"02", nama:"Rumah Kentang", kota:"Bandung",
+     tersedia:false,          // ubah true HANYA setelah aset lengkap+terverifikasi
+     gajiPokok:175000, bonusPerLaporan:10000, potonganSalah:25000,
+     memo:{fakta:"...", kisah:"...", tugas:"..."},   // fakta vs kisah beredar dipisah
+     hookBerikut:"teks slip yang mengantar ke properti berikut",
+     intro:{sfx:"sup-intro-1", teks:"toast supervisor di awal"}, // sfx boleh null
+     supervisor:[[menitGame,"nama-sfx-tanpa-ekstensi","teks toast"], ...],
+     wajah:["p02-wajah-1.jpg", ...],   // jumpscare wajah lensa (file di assets/)
+     gagal:"p02-gagal.jpg",            // gambar kegagalan shift
+     cams:[{name:"CAM 01 · ...", dasar:"p02-cam1-dasar.jpg", variants:[
+        {file:"p02-cam1-v01-....jpg", mode:"biasa"|"nv", sosok:true|false}, ...]}, ...]
+   }
+   sosok:true = varian berisi sosok (kandidat jumpscare wajah lensa).
+   Nama file aset P02/P03/P04 wajib berawalan p02-/p03-/p04-.
+   ============================================================ */
+const PROPERTIES=[
+ {id:"p01",nomor:"01",nama:"Rumah Ambulans",kota:"Bandung",tersedia:true,
+  gajiPokok:150000,bonusPerLaporan:10000,potonganSalah:25000,
+  memo:{fakta:"ambulans tua di rumah ini dijual dan dipindahkan tahun 2016. Seharusnya tidak pernah pulang lagi.",
+        kisah:"tetangga bilang ambulans itu kadang pulang sendiri tengah malam, tanpa sopir. Belum pernah terbukti.",
+        tugas:"pantau 6 kamera sampai 05.00. Kalau ada yang berubah, tahan LAPOR di kamera itu. Sebagian hal hanya terlihat di mode malam NV, sebagian hanya tanpa. Pindah kamera pakai panah tepi atau geser layar. Salah lapor 3 kali shift berakhir. Anomali yang dibiarkan lolos 3 kali juga."},
+  hookBerikut:"Pagi datang. Di meja supervisor sudah ada berkas berikutnya: PROPERTI 02 — RUMAH KENTANG. Gajinya lebih besar. Alasannya tidak ditulis.",
+  intro:{sfx:"sup-intro-1",teks:"Gampang kok. Pantau enam kamera sampai jam lima. Kalau ada yang salah, tahan LAPOR di kamera itu."},
+  supervisor:[
+    [30,"sup-0030","Jangan tidur. Kalau ngantuk, cuci muka. Tapi air di kamera lima, jangan dipakai."],
+    [92,"sup-0132","Petugas sebelum kamu berhenti di tengah shift. Gaji terakhirnya tidak pernah diambil. Kamu jangan."],
+    [152,"sup-0232","Kalau dengar sirene, jangan langsung lapor. Tunggu sampai kamu yakin dia sudah parkir."],
+    [212,"sup-0332","Ini tidak kutulis di memo. Ambulans itu dulu kendaraan keluarga itu sendiri. Sopirnya, ayahnya."],
+    [256,"sup-0416","Sebentar lagi pagi. Apa pun yang mengetuk, jangan dijawab. Ketiga kalinya, jangan."],],
+  wajah:["wajah-lensa-7.jpg","wajah-lensa-8.jpg","wajah-lensa-9.jpg","wajah-lensa-10.jpg","wajah-lensa-11.jpg"],
+  gagal:"gagal-12.jpg",
+  cams:[
+   {name:"CAM 01 · TERAS",dasar:"cam1-dasar.jpg",variants:[
+    {file:"cam1-v01-kursi-berpindah.jpg",mode:"biasa",sosok:false},
+    {file:"cam1-v02-gerbang-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"cam1-v03-jejak-kaki-basah.jpg",mode:"biasa",sosok:false},
+    {file:"cam1-v04-perempuan-rambut-panjang.jpg",mode:"nv",sosok:true},
+    {file:"cam1-v05-ambulans-tua.jpg",mode:"biasa",sosok:false},
+    {file:"cam1-v06-tangan-di-kaca.jpg",mode:"nv",sosok:true},
+    {file:"cam1-v07-lampu-teras-mati.jpg",mode:"biasa",sosok:false},
+    {file:"cam1-v08-nenek-di-kursi.jpg",mode:"nv",sosok:true}]},
+   {name:"CAM 02 — RUANG TAMU",dasar:"cam2-dasar.jpg",variants:[
+    {file:"cam2-v01-jam-hilang.jpg",mode:"biasa",sosok:false},
+    {file:"cam2-v02-kursi-berpindah.jpg",mode:"biasa",sosok:false},
+    {file:"cam2-v03-boneka.jpg",mode:"biasa",sosok:false},
+    {file:"cam2-v04-sosok-duduk.jpg",mode:"nv",sosok:true},
+    {file:"cam2-v05-tangan-kaca.jpg",mode:"nv",sosok:true},
+    {file:"cam2-v06-darah-dinding.jpg",mode:"biasa",sosok:false},
+    {file:"cam2-v07-pintu-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"cam2-v08-tulisan-dinding.jpg",mode:"biasa",sosok:false},
+    {file:"cam2-v09-orb.jpg",mode:"nv",sosok:false},
+    {file:"cam2-v10-tv-static.jpg",mode:"biasa",sosok:false},
+    {file:"cam2-v11-foto-menghitam.jpg",mode:"biasa",sosok:false},
+    {file:"cam2-v12-sosok-berdiri.jpg",mode:"nv",sosok:true}]},
+   {name:"CAM 03 — DAPUR",dasar:"cam3-dasar.jpg",variants:[
+    {file:"cam3-v01-galon-terbalik.jpg",mode:"biasa",sosok:false},
+    {file:"cam3-v02-keran-mengalir.jpg",mode:"biasa",sosok:false},
+    {file:"cam3-v03-lemari-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"cam3-v04-rambut-langit-langit.jpg",mode:"nv",sosok:true},
+    {file:"cam3-v05-kursi-berpindah.jpg",mode:"biasa",sosok:false},
+    {file:"cam3-v06-sosok-sudut.jpg",mode:"nv",sosok:true},
+    {file:"cam3-v07-darah-dinding.jpg",mode:"biasa",sosok:false},
+    {file:"cam3-v08-wajah-jendela.jpg",mode:"nv",sosok:true}]},
+   {name:"CAM 04 — KAMAR TIDUR",dasar:"cam4-dasar.jpg",variants:[
+    {file:"cam4-v01-sajadah-terangkat.jpg",mode:"biasa",sosok:false},
+    {file:"cam4-v02-lemari-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"cam4-v03-kasur-berantakan.jpg",mode:"biasa",sosok:false},
+    {file:"cam4-v04-perempuan-tepi-kasur.jpg",mode:"nv",sosok:false},
+    {file:"cam4-v05-cermin-berwajah.jpg",mode:"nv",sosok:true},
+    {file:"cam4-v06-boneka-kasur.jpg",mode:"biasa",sosok:false},
+    {file:"cam4-v07-cakaran-dinding.jpg",mode:"biasa",sosok:false},
+    {file:"cam4-v08-nenek-sudut.jpg",mode:"nv",sosok:true}]},
+   {name:"CAM 05 — KAMAR MANDI",dasar:"cam5-dasar.jpg",variants:[
+    {file:"cam5-v01-keran-mengalir.jpg",mode:"biasa",sosok:false},
+    {file:"cam5-v02-air-keruh-merah.jpg",mode:"biasa",sosok:false},
+    {file:"cam5-v03-gayung-terbalik.jpg",mode:"biasa",sosok:false},
+    {file:"cam5-v04-wajah-cermin.jpg",mode:"nv",sosok:true},
+    {file:"cam5-v05-jejak-kaki-basah.jpg",mode:"biasa",sosok:false},
+    {file:"cam5-v06-rambut-langit-langit.jpg",mode:"nv",sosok:true},
+    {file:"cam5-v07-darah-dinding.jpg",mode:"biasa",sosok:false},
+    {file:"cam5-v08-sosok-sudut.jpg",mode:"nv",sosok:true}]},
+   {name:"CAM 06 — GARASI",dasar:"cam6-dasar.jpg",variants:[
+    {file:"cam6-v01-kardus-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"cam6-v02-gerbang-terbuka.jpg",mode:"biasa",sosok:false},
+    {file:"cam6-v03-jejak-ban.jpg",mode:"biasa",sosok:false},
+    {file:"cam6-v04-sosok-gerbang.jpg",mode:"nv",sosok:true},
+    {file:"cam6-v05-ambulans-tua.jpg",mode:"biasa",sosok:false},
+    {file:"cam6-v06-nenek-bangku.jpg",mode:"nv",sosok:true},
+    {file:"cam6-v07-lampu-mati.jpg",mode:"biasa",sosok:false},
+    {file:"cam6-v08-tangan-kardus.jpg",mode:"nv",sosok:true}]}]},
+ {id:"p02",nomor:"02",nama:"Rumah Kentang",kota:"Bandung",tersedia:false,
+  gajiPokok:175000,bonusPerLaporan:10000,potonganSalah:25000,
+  memo:{fakta:"(diisi dari properti-02.md)",kisah:"(diisi dari properti-02.md)",tugas:"(diisi dari properti-02.md)"},
+  hookBerikut:"Berkas berikutnya sudah menunggu: PROPERTI 03 — RUMAH DARMO, SURABAYA. Supervisor tidak mau menjelaskan kenapa gajinya naik lagi.",
+  intro:{sfx:null,teks:"(diisi dari properti-02.md)"},supervisor:[],wajah:[],gagal:"",cams:[]},
+ {id:"p03",nomor:"03",nama:"Rumah Darmo",kota:"Surabaya",tersedia:false,
+  gajiPokok:200000,bonusPerLaporan:10000,potonganSalah:25000,
+  memo:{fakta:"(diisi dari properti-03.md)",kisah:"(diisi dari properti-03.md)",tugas:"(diisi dari properti-03.md)"},
+  hookBerikut:"Satu berkas terakhir musim ini: PROPERTI 04 — MENARA KOSONG, JAKARTA. Yang ini, kata supervisor, jangan dibaca memonya sendirian.",
+  intro:{sfx:null,teks:"(diisi dari properti-03.md)"},supervisor:[],wajah:[],gagal:"",cams:[]},
+ {id:"p04",nomor:"04",nama:"Menara Kosong",kota:"Jakarta",tersedia:false,
+  gajiPokok:250000,bonusPerLaporan:10000,potonganSalah:25000,
+  memo:{fakta:"(diisi dari properti-04.md)",kisah:"(diisi dari properti-04.md)",tugas:"(diisi dari properti-04.md)"},
+  hookBerikut:"Shift terakhir musim ini selesai. Supervisor menutup berkasnya pelan-pelan, seperti takut ada yang ikut terbaca.",
+  intro:{sfx:null,teks:"(diisi dari properti-04.md)"},supervisor:[],wajah:[],gagal:"",cams:[]},
 ];
-const SUP=[
- [30,"sup-0030","Jangan tidur. Kalau ngantuk, cuci muka. Tapi air di kamera lima, jangan dipakai."],
- [92,"sup-0132","Petugas sebelum kamu berhenti di tengah shift. Gaji terakhirnya tidak pernah diambil. Kamu jangan."],
- [152,"sup-0232","Kalau dengar sirene, jangan langsung lapor. Tunggu sampai kamu yakin dia sudah parkir."],
- [212,"sup-0332","Ini tidak kutulis di memo. Ambulans itu dulu kendaraan keluarga itu sendiri. Sopirnya, ayahnya."],
- [256,"sup-0416","Sebentar lagi pagi. Apa pun yang mengetuk, jangan dijawab. Ketiga kalinya, jangan."],
-];
+const PARAMS=new URLSearchParams(location.search);
+const UNLOCK_ALL=PARAMS.get('unlock')==='all'; // tes: ?unlock=all membuka kunci progres
+const CEPAT=PARAMS.get('cepat')==='1';         // tes: ?cepat=1 shift 8 detik
+const PROGRESS_KEY='shift-malam-progress-v1';
+function loadProgress(){try{return JSON.parse(localStorage.getItem(PROGRESS_KEY))||{}}catch(e){return{}}}
+function saveProgress(){try{localStorage.setItem(PROGRESS_KEY,JSON.stringify(progress))}catch(e){}}
+let progress=loadProgress();
+let PROP=PROPERTIES[0],CAMS=PROP.cams;
+function propIndex(p){return PROPERTIES.indexOf(p)}
+function isUnlocked(p){const i=propIndex(p);return i===0||UNLOCK_ALL||!!(progress[PROPERTIES[i-1].id]&&progress[PROPERTIES[i-1].id].selesai)}
+function canPlay(p){return p.tersedia&&isUnlocked(p)&&p.cams.length>0}
+function rupiah(n){return "Rp"+Number(n||0).toLocaleString('id-ID')}
 const feed=document.getElementById('feed'),score=document.getElementById('score'),timeEl=document.getElementById('time'),camEl=document.getElementById('cam');
 let cam=0,nv=false,recorded=0,wrong=0,missed=0,playing=false,startT=0,lensCount=0,lastLensAt=0,lastLensFile="",lastHitMs=null,timers=[],active=new Map(),used=new Set(),supIdx=0,idleT=null,tutStep=-1;
-const SHIFT_MS=8*60*1000; // 00.00-05.00 dalam 8 menit nyata
-// preload wajah lensa: 7 pilihan Jeffrey + 4 varian sejenis (8-11), gagal 12 tetap
-const LENS=["wajah-lensa-7.jpg","wajah-lensa-8.jpg","wajah-lensa-9.jpg","wajah-lensa-10.jpg","wajah-lensa-11.jpg"];
-LENS.concat(["gagal-12.jpg"]).concat(CAMS.map(c=>c.base)).forEach(f=>{const i=new Image();i.src="assets/"+f;if(i.decode)i.decode().catch(()=>{})});
+const SHIFT_MS=CEPAT?8000:8*60*1000; // 00.00-05.00 dalam 8 menit nyata (cepat=8 dtk untuk tes)
+// preload wajah lensa + gagal + dasar kamera properti aktif
+function preloadProp(p){p.wajah.concat(p.gagal?[p.gagal]:[]).concat(p.cams.map(c=>c.dasar)).forEach(f=>{const i=new Image();i.src="assets/"+f;if(i.decode)i.decode().catch(()=>{})})}
+preloadProp(PROP);
 const hitAudio={};["hit-jeritan","hit-serangan"].forEach(n=>{hitAudio[n]=new Audio("assets/"+n+".mp3");hitAudio[n].preload="auto";hitAudio[n].load()});
 function hit(n){try{const a=hitAudio[n];a.currentTime=0;a.volume=1;a.play().catch(()=>{})}catch(e){}}
 const audio={};let rain=null;
@@ -185,7 +296,7 @@ function clearTimers(){timers.forEach(clearTimeout);timers=[]}
 function visibleFile(c){
   const a=active.get(c);
   if(a&&a.mode===(nv?"nv":"biasa"))return a.f;
-  return CAMS[c].base;
+  return CAMS[c].dasar;
 }
 function render(){feed.src="assets/"+visibleFile(cam);camEl.textContent=CAMS[cam].name;
   document.querySelectorAll('#dots i').forEach((d,i)=>d.classList.toggle('on',i===cam));}
@@ -195,10 +306,10 @@ function scrambleClock(ms){const end=Date.now()+ms;const iv=setInterval(()=>{tim
  document.querySelectorAll('.hud').forEach(h=>h.classList.add('glitchhud'));
  setTimeout(()=>document.querySelectorAll('.hud').forEach(h=>h.classList.remove('glitchhud')),ms)}
 function lensScare(){
-  if(lensCount>=4||!playing)return false;
+  if(lensCount>=4||!playing||!PROP.wajah.length)return false;
   if(Date.now()-lastLensAt<40000)return false; // jeda min 40 dtk, tidak spam
   lensCount++;lastLensAt=Date.now();
-  const pool=LENS.filter(f=>f!==lastLensFile);
+  const pool=PROP.wajah.filter(f=>f!==lastLensFile);
   lastLensFile=pool[Math.floor(Math.random()*pool.length)];
   const black=document.getElementById('black');black.style.opacity=0;
   const t0=performance.now();
@@ -223,18 +334,19 @@ function maybeLens(){
 }
 function switchCam(c){if(!playing)return;cam=c;wake();render();maybeLens();tutAdvance('cam')}
 const dots=document.getElementById('dots');
-CAMS.forEach(()=>{dots.appendChild(document.createElement('i'))});
-document.getElementById('prevbtn').onclick=()=>switchCam((cam+5)%6);
-document.getElementById('nextbtn').onclick=()=>switchCam((cam+1)%6);
+function buildDots(){dots.innerHTML='';CAMS.forEach(()=>{dots.appendChild(document.createElement('i'))})}
+buildDots();
+document.getElementById('prevbtn').onclick=()=>switchCam((cam+CAMS.length-1)%CAMS.length);
+document.getElementById('nextbtn').onclick=()=>switchCam((cam+1)%CAMS.length);
 document.getElementById('nvbtn').onclick=()=>{if(!playing)return;nv=!nv;feed.classList.toggle('nv',nv);document.getElementById('nvbtn').classList.toggle('on',nv);wake();render();maybeLens();tutAdvance('nv')};
 let touchX=null;
 document.getElementById('feedwrap').addEventListener('touchstart',e=>{touchX=e.touches[0].clientX;wake()},{passive:true});
 document.getElementById('feedwrap').addEventListener('touchend',e=>{if(touchX===null)return;const dx=e.changedTouches[0].clientX-touchX;
-  if(Math.abs(dx)>60)switchCam((cam+(dx<0?1:5))%6);touchX=null},{passive:true});
-document.addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='6')switchCam(+e.key-1);
+  if(Math.abs(dx)>60)switchCam((cam+(dx<0?1:CAMS.length-1))%CAMS.length);touchX=null},{passive:true});
+document.addEventListener('keydown',e=>{if(e.key>='1'&&e.key<='9'&&+e.key<=CAMS.length)switchCam(+e.key-1);
   if(e.key==='n'||e.key==='N'||e.key==='w'||e.key==='W')document.getElementById('nvbtn').click();
-  if(e.key==='a'||e.key==='A')switchCam((cam+5)%6);
-  if(e.key==='d'||e.key==='D')switchCam((cam+1)%6);
+  if(e.key==='a'||e.key==='A')switchCam((cam+CAMS.length-1)%CAMS.length);
+  if(e.key==='d'||e.key==='D')switchCam((cam+1)%CAMS.length);
   if(e.code==='Space'){e.preventDefault();holdBegin(e)}});
 document.addEventListener('keyup',e=>{if(e.code==='Space')holdEnd()});
 function spawn(){
@@ -243,7 +355,7 @@ function spawn(){
   const maxActive=m<150?2:3;
   if(active.size<maxActive){
     const pool=[];
-    CAMS.forEach((c,ci)=>{if(active.has(ci))return;c.variants.forEach(v=>{if(!used.has(v[0]))pool.push({cam:ci,f:v[0],mode:v[1],sosok:/sosok|nenek|wajah|tangan|rambut/.test(v[0])})})});
+    CAMS.forEach((c,ci)=>{if(active.has(ci))return;c.variants.forEach(v=>{if(!used.has(v.file))pool.push({cam:ci,f:v.file,mode:v.mode,sosok:!!v.sosok})})});
     if(pool.length){
       const a=pool[Math.floor(Math.random()*pool.length)];
       used.add(a.f);active.set(a.cam,a);
@@ -304,21 +416,95 @@ function finish(){if(!playing)return;playing=false;clearTimers();showSlip(true)}
 function showSlip(ok,reason){
   document.getElementById('tut').classList.add('hidden');
   document.getElementById('toast').classList.add('hidden');
-  const gaji=ok?150000+recorded*10000-wrong*25000:0;
+  const bonus=recorded*PROP.bonusPerLaporan,potongan=wrong*PROP.potonganSalah;
+  const gaji=ok?PROP.gajiPokok+bonus-potongan:0;
+  if(ok){const prev=progress[PROP.id]||{};
+    progress[PROP.id]={selesai:true,gajiTerbaik:Math.max(prev.gajiTerbaik||0,gaji),terakhir:gaji};
+    saveProgress()}
   document.getElementById('slip').innerHTML=
    `<h2>SLIP GAJI — SHIFT MALAM</h2>
-    <div class="row"><span>Properti</span><span>01 · Rumah Ambulans</span></div>
+    <div class="row"><span>Properti</span><span>${PROP.nomor} · ${PROP.nama}</span></div>
     <div class="row"><span>Anomali tercatat</span><span>${recorded}</span></div>
     <div class="row"><span>Salah lapor</span><span>${wrong}</span></div>
     <div class="row"><span>Anomali lolos</span><span>${missed}</span></div>
-    <div class="row"><span>Gaji pokok</span><span>${ok?"Rp150.000":"HANGUS"}</span></div>
-    <div class="row"><span>Bonus laporan</span><span>Rp${(recorded*10000).toLocaleString('id-ID')}</span></div>
-    <div class="row"><span>Potongan</span><span>-Rp${(wrong*25000).toLocaleString('id-ID')}</span></div>
-    <div class="row" style="border-top:1px dashed #888;margin-top:8px;padding-top:8px"><b>Dibawa pulang</b><b>Rp${gaji.toLocaleString('id-ID')}</b></div>
-    <p style="text-align:center;margin-top:10px">${ok?"Pagi datang. Di meja supervisor sudah ada berkas berikutnya: PROPERTI 02 — RUMAH KENTANG. Gajinya lebih besar. Alasannya tidak ditulis.":(reason||"Kamera tidak lagi menjawab.")}<br>
+    <div class="row"><span>Gaji pokok</span><span>${ok?rupiah(PROP.gajiPokok):"HANGUS"}</span></div>
+    <div class="row"><span>Bonus laporan</span><span>${rupiah(bonus)}</span></div>
+    <div class="row"><span>Potongan</span><span>-${rupiah(potongan)}</span></div>
+    <div class="row" style="border-top:1px dashed #888;margin-top:8px;padding-top:8px"><b>Dibawa pulang</b><b>${rupiah(gaji)}</b></div>
+    <p style="text-align:center;margin-top:10px">${ok?PROP.hookBerikut:(reason||"Kamera tidak lagi menjawab.")+" Berkas properti ini belum ditutup."}<br>
     Catatan lembaga: fakta dan kisah beredar dipisah di memo. Nama dan alamat disamarkan.<br>
     Sponsor: Kopi Senja · Teh Melati Rumah · <a href="https://saweria.co/jferdinand1782" target="_blank">Saweria</a></p>`;
+  const i=propIndex(PROP),next=PROPERTIES[i+1],nb=document.getElementById('nextprop');
+  if(ok&&!next){nb.textContent='PENUTUP SERI ›';nb.classList.remove('hidden')}
+  else if(ok&&next&&canPlay(next)){nb.textContent='PROPERTI BERIKUTNYA ›';nb.classList.remove('hidden')}
+  else nb.classList.add('hidden');
   document.getElementById('end').classList.remove('hidden');
+}
+// ---------- menu utama seri ----------
+function statusProp(p){
+  const pr=progress[p.id];
+  if(pr&&pr.selesai)return{kelas:'selesai terbuka',teks:'SELESAI ✓ — BISA MAIN LAGI'};
+  if(!p.tersedia)return{kelas:'terkunci',teks:'SEGERA — BERKAS BELUM DIBUKA'};
+  if(isUnlocked(p))return{kelas:'terbuka',teks:'TERBUKA — MULAI SHIFT ›'};
+  return{kelas:'terkunci',teks:'TERKUNCI — SELESAIKAN PROPERTI SEBELUMNYA'};
+}
+function renderMenu(){
+  const list=document.getElementById('proplist');list.innerHTML='';
+  PROPERTIES.forEach(p=>{
+    const st=statusProp(p),pr=progress[p.id];
+    const b=document.createElement('button');
+    b.className='prop '+st.kelas;b.id='prop-'+p.id;
+    b.innerHTML=`<span class="no">${p.nomor}</span>
+      <span class="info"><span class="nama">${p.nama.toUpperCase()}</span><br><span class="kota">${p.kota.toUpperCase()}</span></span>
+      <span class="meta"><span class="status">${st.teks}</span><br>Gaji pokok ${rupiah(p.gajiPokok)}${pr&&pr.gajiTerbaik?`<br>Gaji terbaik ${rupiah(pr.gajiTerbaik)}`:''}</span>`;
+    b.onclick=()=>selectProperty(p.id);
+    list.appendChild(b);
+  });
+  document.getElementById('seriendbtn').classList.toggle('hidden',!(progress.p04&&progress.p04.selesai));
+}
+function showMenu(){
+  playing=false;clearTimers();active.forEach(a=>clearTimeout(a.expire));active.clear();
+  ['brief','end','seriend'].forEach(id=>document.getElementById(id).classList.add('hidden'));
+  document.getElementById('failimg').classList.add('hidden');
+  document.getElementById('tut').classList.add('hidden');
+  renderMenu();
+  document.getElementById('menu').classList.remove('hidden');
+}
+function selectProperty(id){
+  const p=PROPERTIES.find(x=>x.id===id);
+  if(!p||!canPlay(p))return false;
+  PROP=p;CAMS=p.cams;cam=0;nv=false;
+  feed.classList.remove('nv','lenshit');
+  document.getElementById('nvbtn').classList.remove('on');
+  document.getElementById('failimg').src='assets/'+p.gagal;
+  buildDots();preloadProp(p);render();
+  document.getElementById('brieftitle').textContent=`MEMO — PROPERTI ${p.nomor}`;
+  document.getElementById('memotext').innerHTML=
+   `<b>PROPERTI ${p.nomor} — ${p.nama.toUpperCase()}, ${p.kota.toUpperCase()}</b><br>
+    <b>FAKTA:</b> ${p.memo.fakta}<br>
+    <b>KISAH BEREDAR:</b> ${p.memo.kisah}<br>
+    <b>TUGASMU:</b> ${p.memo.tugas}<br>
+    Gaji pokok ${rupiah(p.gajiPokok)} + ${rupiah(p.bonusPerLaporan)} per anomali tercatat.`;
+  ['menu','end','seriend'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+  document.getElementById('brief').classList.remove('hidden');
+  return true;
+}
+// ---------- penutup seri (setelah P04 selesai) ----------
+function showSeriesEnd(){
+  playing=false;clearTimers();
+  const total=PROPERTIES.reduce((n,p)=>n+((progress[p.id]&&progress[p.id].gajiTerbaik)||0),0);
+  const rows=PROPERTIES.map(p=>`<div class="row"><span>${p.nomor} · ${p.nama}</span><span>${progress[p.id]&&progress[p.id].gajiTerbaik?rupiah(progress[p.id].gajiTerbaik):'—'}</span></div>`).join('');
+  document.getElementById('sertifikat').innerHTML=
+   `<h2>SERTIFIKAT PETUGAS SHIFT MALAM</h2>
+    <p>Empat properti. Empat malam. Kamu pulang dari semuanya.<br>
+    Lembaga menyatakan petugas ini layak dipercaya — dan, sayangnya, layak dipanggil lagi.</p>
+    ${rows}
+    <div class="row" style="border-top:1px dashed #888;margin-top:8px;padding-top:8px"><b>Total gaji musim ini</b><b>${rupiah(total)}</b></div>
+    <p style="margin-top:10px">Di meja supervisor sudah ada map baru, lebih tebal, tanpa nama kota.<br>
+    <b>MUSIM BERIKUTNYA: berkas baru sudah menunggu.</b> Jangan buka sebelum dipanggil.<br>
+    Sponsor: Kopi Senja · Teh Melati Rumah · <a href="https://saweria.co/jferdinand1782" target="_blank">Saweria</a></p>`;
+  ['menu','brief','end'].forEach(x=>document.getElementById(x).classList.add('hidden'));
+  document.getElementById('seriend').classList.remove('hidden');
 }
 // tutorial singkat terpandu
 const TUT=[
@@ -339,28 +525,34 @@ function start(withTut){
   recorded=0;wrong=0;missed=0;cam=0;nv=false;lensCount=0;lastLensAt=0;lastLensFile="";supIdx=0;used=new Set();active.clear();
   feed.classList.remove('nv','lenshit');
   document.getElementById('failimg').classList.add('hidden');
-  document.getElementById('brief').classList.add('hidden');
-  document.getElementById('end').classList.add('hidden');
+  ['menu','brief','end','seriend'].forEach(id=>document.getElementById(id).classList.add('hidden'));
   hud();playing=true;startT=Date.now();render();wake();
   const el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen({navigationUI:"hide"}).catch(()=>{});
   if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});
   if(!rain){rain=new Audio(SFX+"hujan-seng.mp3");rain.loop=true;rain.volume=.14;rain.play().catch(()=>{})}
   else rain.volume=.14;
-  voice("sup-intro-1");toast("Gampang kok. Pantau enam kamera sampai jam lima. Kalau ada yang salah, tahan LAPOR di kamera itu.");
+  if(PROP.intro.sfx)voice(PROP.intro.sfx);toast(PROP.intro.teks);
   tutStep=withTut?0:-1;tutShow();
-  later(spawn,18000+Math.random()*8000); // baseline membosankan dulu
+  later(spawn,CEPAT?600:18000+Math.random()*8000); // baseline membosankan dulu
   (function amb(){if(!playing)return;
     if(Math.random()<.5)snd(["ketukan","derit","tetesan","tokek","cicak","motor"][Math.floor(Math.random()*6)],.35);
     later(amb,35000+Math.random()*35000)})();
 }
 document.getElementById('start').onclick=()=>start(false);
 document.getElementById('tutbtn').onclick=()=>start(true);
-document.getElementById('again').onclick=()=>start(false);
+document.getElementById('again').onclick=showMenu;
+document.getElementById('backbtn').onclick=showMenu;
+document.getElementById('nextprop').onclick=()=>{const next=PROPERTIES[propIndex(PROP)+1];
+  if(!next)showSeriesEnd();else selectProperty(next.id)};
+document.getElementById('seriendbtn').onclick=showSeriesEnd;
+document.getElementById('serimenu').onclick=showMenu;
+document.getElementById('seriagain').onclick=()=>{if(!selectProperty('p04'))showMenu()};
+renderMenu();
 setInterval(()=>{if(!playing)return;const m=gameMin();timeEl.textContent=fmt(m);
   // pity terjadwal: pemain jalur normal kena jumpscare +-3x/shift
   const el=(Date.now()-startT)/1000;
   [100,210,320].forEach((th,i)=>{if(el>th&&lensCount<i+1&&recorded>=1)lensScare()});
-  if(supIdx<SUP.length&&m>=SUP[supIdx][0]){voice(SUP[supIdx][1]);toast(SUP[supIdx][2]);supIdx++}
+  if(supIdx<PROP.supervisor.length&&m>=PROP.supervisor[supIdx][0]){voice(PROP.supervisor[supIdx][1]);toast(PROP.supervisor[supIdx][2]);supIdx++}
   if(m>=300)finish()},250);
 document.addEventListener('contextmenu',e=>e.preventDefault());
 document.addEventListener('dragstart',e=>e.preventDefault());
@@ -374,7 +566,10 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
     if(hadController&&!sessionStorage.getItem('sm-sw-reloaded')){
       sessionStorage.setItem('sm-sw-reloaded','1');location.reload()}});
   navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
-window.__game={get state(){return{playing,cam,nv,recorded,wrong,missed,lensCount,lastHitMs,active:[...active.values()].map(a=>a.f),lastLensFile,lensFiles:LENS,variants:CAMS.reduce((n,c)=>n+c.variants.length,0)}},
- switchCam,report,fail,finish,forceLens:lensScare,
- forceAnomaly(ci,idx){const v=CAMS[ci].variants[idx||0];const a={cam:ci,f:v[0],mode:v[1],sosok:/sosok|nenek|wajah|tangan|rambut/.test(v[0])};active.set(ci,a);if(ci===cam)render();return a.f}};
+window.__game={get state(){return{playing,cam,nv,recorded,wrong,missed,lensCount,lastHitMs,active:[...active.values()].map(a=>a.f),lastLensFile,lensFiles:PROP.wajah,variants:CAMS.reduce((n,c)=>n+c.variants.length,0),property:PROP.id,progress:JSON.parse(JSON.stringify(progress)),menuVisible:!document.getElementById('menu').classList.contains('hidden'),unlockAll:UNLOCK_ALL,cepat:CEPAT}},
+ switchCam,report,fail,finish,forceLens:lensScare,selectProperty,showMenu,showSeriesEnd,isUnlocked:id=>isUnlocked(PROPERTIES.find(p=>p.id===id)),canPlay:id=>canPlay(PROPERTIES.find(p=>p.id===id)),
+ properties:PROPERTIES.map(p=>({id:p.id,nomor:p.nomor,nama:p.nama,kota:p.kota,tersedia:p.tersedia,gajiPokok:p.gajiPokok,cams:p.cams.length,variants:p.cams.reduce((n,c)=>n+c.variants.length,0)})),
+ seedSelesaiUntukTes(id,gaji){const p=PROPERTIES.find(x=>x.id===id);if(!p)return false;
+   progress[id]={selesai:true,gajiTerbaik:gaji||p.gajiPokok,terakhir:gaji||p.gajiPokok};saveProgress();renderMenu();return true},
+ forceAnomaly(ci,idx){const v=CAMS[ci].variants[idx||0];const a={cam:ci,f:v.file,mode:v.mode,sosok:!!v.sosok};active.set(ci,a);if(ci===cam)render();return a.f}};
 </script></body></html>
