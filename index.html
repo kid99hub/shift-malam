@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Shift Malam: Rumah Bermasalah</title>
-<!-- shift-malam-rumah-bermasalah-v8-game-lengkap -->
+<!-- shift-malam-rumah-bermasalah-v9-supervisor-p02-p04 -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#050607">
 <meta name="apple-mobile-web-app-title" content="Shift Malam">
@@ -153,7 +153,7 @@ Pasang: buka link ini langsung di Chrome → menu ⋮ → Pasang aplikasi.<br>Sp
 </div></div>
 </div></div>
 <script>
-const SFX="https://shift-malam-ten.vercel.app/assets/sfx/";
+const SFX="assets/sfx/";
 /* ============================================================
    DATA PROPERTI — format untuk mengisi P02/P03/P04 dari
    properti-0X.md + aset game/assets/p0X-*.jpg.
@@ -255,13 +255,13 @@ const PROPERTIES=[
         kisah:"tetangga bilang dulu ada anak kecil jatuh ke kuali kentang panas. Tidak ada buktinya. Tapi anak pirang berbaju putih masih sering terlihat di jendela, memegang boneka. Dan anjing hitam di halaman itu bukan punya siapa-siapa.",
         tugas:"pantau 6 kamera sampai 05.00. Kalau ada yang berubah, tahan LAPOR di kamera itu. Sebagian hal hanya terlihat di mode malam NV, sebagian hanya tanpa. Kalau tercium bau kentang, periksa dapur dulu. Salah lapor 3 kali shift berakhir. Anomali yang dibiarkan lolos 3 kali juga."},
   hookBerikut:"Pagi datang. Bau kentang hilang tepat jam lima. Di meja supervisor sudah ada berkas berikutnya: PROPERTI 03 — RUMAH DARMO, SURABAYA.",
-  intro:{sfx:null,teks:"Rumah kedua. Gajinya naik, alasannya jangan ditanya. Pantau enam kamera. Kalau ada anak kecil di jendela, itu bukan anak tetangga."},
+  intro:{sfx:"sup-p02-intro",teks:"Rumah kedua. Gajinya naik, alasannya jangan ditanya. Pantau enam kamera. Kalau ada anak kecil di jendela, itu bukan anak tetangga."},
   supervisor:[
-    [30,null,"Kalau tercium bau kentang rebus, jangan lapar. Periksa kamera dapur."],
-    [92,null,"Boneka di kamar itu jangan dipindah-pindah. Dia yang pindah sendiri, itu urusanmu."],
-    [152,null,"Anjing hitam di halaman bukan punya rumah ini. Jangan dipanggil. Dia tidak suka dipanggil."],
-    [212,null,"Ini tidak kutulis di memo. Penjaga lama bilang kualinya terlalu kecil untuk anak. Dia tetap berhenti kerja sebulan kemudian."],
-    [256,null,"Sebentar lagi pagi. Kalau dengar anak menangis, jangan dijawab. Dia cuma mau ditemani sampai jam lima."],],
+    [30,"sup-p02-0030","Kalau tercium bau kentang rebus, jangan lapar. Periksa kamera dapur."],
+    [92,"sup-p02-0132","Boneka di kamar itu jangan dipindah-pindah. Dia yang pindah sendiri, itu urusanmu."],
+    [152,"sup-p02-0232","Anjing hitam di halaman bukan punya rumah ini. Jangan dipanggil. Dia tidak suka dipanggil."],
+    [212,"sup-p02-0332","Ini tidak kutulis di memo. Penjaga lama bilang kualinya terlalu kecil untuk anak. Dia tetap berhenti kerja sebulan kemudian."],
+    [256,"sup-p02-0416","Sebentar lagi pagi. Kalau dengar anak menangis, jangan dijawab. Dia cuma mau ditemani sampai jam lima."],],
   wajah:["p02-wajah-1.jpg","p02-wajah-2.jpg","p02-wajah-3.jpg","p02-wajah-4.jpg","p02-wajah-5.jpg"],
   gagal:"p02-gagal.jpg",
   cams:[
@@ -326,13 +326,13 @@ const PROPERTIES=[
         kisah:"katanya kekayaan keluarga dulu dari pesugihan, tumbalnya nyawa tiap malam Jumat. Berhenti memberi, mereka kabur naik kapal — kapalnya tidak pernah sampai. Belum pernah terbukti.",
         tugas:"pantau 6 kamera sampai 05.00. Kalau ada yang berubah, tahan LAPOR di kamera itu. Sebagian hal hanya terlihat di mode malam NV, sebagian hanya tanpa. Pindah kamera pakai panah tepi atau geser layar. Salah lapor 3 kali shift berakhir. Anomali yang dibiarkan lolos 3 kali juga."},
   hookBerikut:"Pagi datang. Di meja supervisor sudah ada berkas berikutnya: PROPERTI 04 — MENARA KOSONG. Gajinya lebih besar. Alasannya tidak ditulis.",
-  intro:{sfx:null,teks:"Rumah ketiga. Kosong sejak delapan delapan. Pantau enam kamera. Kalau ada yang menagih, jangan kamu yang bayar."},
+  intro:{sfx:"sup-p03-intro",teks:"Rumah ketiga. Kosong sejak delapan delapan. Pantau enam kamera. Kalau ada yang menagih, jangan kamu yang bayar."},
   supervisor:[
-    [30,null,"Rumah ini kosong sejak delapan delapan. Yang menagih, tidak ikut pindah."],
-    [92,null,"Kalau ada nasi bungkus di teras, jangan dihitung. Jumlahnya selalu tujuh."],
-    [152,null,"Malam ini malam Jumat. Di memo tidak kutulis. Kamu tahu sendiri artinya."],
-    [212,null,"Yang besar itu tidak masuk lewat pintu. Jejaknya saja yang lewat."],
-    [256,null,"Sebentar lagi pagi. Kalau dia mengetuk dari dalam kaca, jangan dijawab."],],
+    [30,"sup-p03-0030","Rumah ini kosong sejak delapan delapan. Yang menagih, tidak ikut pindah."],
+    [92,"sup-p03-0132","Kalau ada nasi bungkus di teras, jangan dihitung. Jumlahnya selalu tujuh."],
+    [152,"sup-p03-0232","Malam ini malam Jumat. Di memo tidak kutulis. Kamu tahu sendiri artinya."],
+    [212,"sup-p03-0332","Yang besar itu tidak masuk lewat pintu. Jejaknya saja yang lewat."],
+    [256,"sup-p03-0416","Sebentar lagi pagi. Kalau dia mengetuk dari dalam kaca, jangan dijawab."],],
   wajah:["p03-wajah-1.jpg","p03-wajah-2.jpg","p03-wajah-3.jpg","p03-wajah-4.jpg","p03-wajah-5.jpg"],
   gagal:"p03-gagal.jpg",
   cams:[
@@ -396,13 +396,13 @@ const PROPERTIES=[
         kisah:"petugas lama bilang ada perempuan berbaju merah di lantai tiga. Pernah minta diantar lift ke lantai empat belas. Sampai di atas, liftnya kosong. Belum pernah terbukti.",
         tugas:"pantau 6 kamera sampai 05.00. Kalau ada yang berubah, tahan LAPOR di kamera itu. Sebagian hal hanya terlihat di mode malam NV, sebagian hanya tanpa. Pindah kamera pakai panah tepi atau geser layar. Salah lapor 3 kali shift berakhir. Anomali yang dibiarkan lolos 3 kali juga."},
   hookBerikut:"Shift terakhir musim ini selesai. Supervisor menutup berkasnya pelan-pelan, seperti takut ada yang ikut terbaca. Di halaman terakhir ada namamu — dan satu kolom kosong berjudul MUSIM BERIKUTNYA.",
-  intro:{sfx:null,teks:"Menara ini kosong belasan tahun. Tugasmu cuma pantau enam kamera. Liftnya jangan dinaiki. Apa pun alasannya."},
+  intro:{sfx:"sup-p04-intro",teks:"Menara ini kosong belasan tahun. Tugasmu cuma pantau enam kamera. Liftnya jangan dinaiki. Apa pun alasannya."},
   supervisor:[
-    [30,null,"Kalau indikator lift bergerak sendiri, catat lantainya. Tiga dan empat belas, laporkan dua kali lebih cepat."],
-    [92,null,"Petugas sebelum kamu mengantar seseorang naik lift. Sampai di atas, liftnya kosong. Dia tidak pernah mau cerita sisanya."],
-    [152,null,"Kalau dari basement ada yang memanggil namamu, itu bukan aku. Aku tidak pernah memanggil dari bawah."],
-    [212,null,"Ini tidak kutulis di memo. Gedung ini tidak miring. Yang miring cuma kabarnya — dan kabar itu yang menjaga gedung ini tetap kosong."],
-    [256,null,"Sebentar lagi pagi. Kalau perempuan itu minta diantar turun, jangan dijawab. Dia sudah sampai. Dia selalu sampai."],],
+    [30,"sup-p04-0030","Kalau indikator lift bergerak sendiri, catat lantainya. Tiga dan empat belas, laporkan dua kali lebih cepat."],
+    [92,"sup-p04-0132","Petugas sebelum kamu mengantar seseorang naik lift. Sampai di atas, liftnya kosong. Dia tidak pernah mau cerita sisanya."],
+    [152,"sup-p04-0232","Kalau dari basement ada yang memanggil namamu, itu bukan aku. Aku tidak pernah memanggil dari bawah."],
+    [212,"sup-p04-0332","Ini tidak kutulis di memo. Gedung ini tidak miring. Yang miring cuma kabarnya — dan kabar itu yang menjaga gedung ini tetap kosong."],
+    [256,"sup-p04-0416","Sebentar lagi pagi. Kalau perempuan itu minta diantar turun, jangan dijawab. Dia sudah sampai. Dia selalu sampai."],],
   wajah:["p04-wajah-1.jpg","p04-wajah-2.jpg","p04-wajah-3.jpg","p04-wajah-4.jpg","p04-wajah-5.jpg"],
   gagal:"p04-gagal.jpg",
   cams:[
@@ -483,7 +483,9 @@ const hitAudio={};["hit-jeritan","hit-serangan"].forEach(n=>{hitAudio[n]=new Aud
 function hit(n){try{const a=hitAudio[n];a.currentTime=0;a.volume=1;a.play().catch(()=>{})}catch(e){}}
 const audio={};let rain=null;
 function snd(name,vol=1){try{const a=audio[name]||(audio[name]=new Audio(SFX+name+".mp3"));a.currentTime=0;a.volume=vol;a.play().catch(()=>{})}catch(e){}}
-function voice(name){if(rain)rain.volume=.05;snd(name,1);setTimeout(()=>{if(playing&&rain)rain.volume=.14},7000)}
+let curVoice=null,voiceDuckT=null;
+function stopVoice(){if(curVoice){try{curVoice.pause()}catch(e){}curVoice=null}clearTimeout(voiceDuckT)}
+function voice(name){if(!name)return;stopVoice();if(rain)rain.volume=.05;const a=audio[name]||(audio[name]=new Audio(SFX+name+".mp3"));curVoice=a;try{a.currentTime=0;a.volume=1;a.play().catch(()=>{})}catch(e){}voiceDuckT=setTimeout(()=>{if(playing&&rain)rain.volume=.14},9000)}
 function fmt(m){const h=Math.floor(m/60)%24,mm=Math.floor(m%60),ss=Math.floor((m%1)*60);return String(h).padStart(2,'0')+":"+String(mm).padStart(2,'0')+":"+String(ss).padStart(2,'0')}
 function gameMin(){return Math.min(300,(Date.now()-startT)/SHIFT_MS*300)}
 function hud(){score.innerHTML=`LAPORAN <b>${recorded}</b> · SALAH ${wrong}/3 · LOLOS ${missed}/3`}
@@ -509,7 +511,7 @@ function lensScare(){
   lastLensFile=pool[Math.floor(Math.random()*pool.length)];
   const black=document.getElementById('black');black.style.opacity=0;
   const t0=performance.now();
-  if(rain)rain.volume=0;
+  stopVoice();if(rain)rain.volume=0;
   feed.src="assets/"+lastLensFile;feed.classList.add('lenshit');
   hit("hit-jeritan");scrambleClock(1100);
   if(navigator.vibrate)navigator.vibrate([220,25,320,25,480]);
