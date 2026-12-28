@@ -2,7 +2,7 @@
 <html lang="id"><head><meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1,maximum-scale=1,user-scalable=no,viewport-fit=cover">
 <title>Shift Malam: Rumah Bermasalah</title>
-<!-- shift-malam-rumah-bermasalah-v10-ide-leia-lukisan-panggilan -->
+<!-- shift-malam-rumah-bermasalah-v11-penghitung-pemain -->
 <link rel="manifest" href="manifest.webmanifest">
 <meta name="theme-color" content="#050607">
 <meta name="apple-mobile-web-app-title" content="Shift Malam">
@@ -154,6 +154,24 @@ Pasang: buka link ini langsung di Chrome → menu ⋮ → Pasang aplikasi.<br>Sp
 </div></div>
 <script>
 const SFX="assets/sfx/";
+// Penghitung pemain gratis tanpa akun (hitscounter.dev): hanya angka kejadian,
+// tanpa data pribadi/cookie. Hanya jalan di domain produksi.
+const COUNT_BASE="https://hitscounter.dev/api/hit?label=shift-malam&icon=moon&color=%23b8860b&url=";
+function countEvent(name,force){
+  try{
+    if(!force&&location.hostname!=="kid99hub.github.io")return false;
+    const u=COUNT_BASE+encodeURIComponent("https://kid99hub.github.io/shift-malam/event/"+name);
+    fetch(u,{mode:"no-cors",keepalive:true,cache:"no-store"}).catch(()=>{});
+    return true;
+  }catch(e){return false}
+}
+try{
+  if(!sessionStorage.getItem("sm-kunjungan")){sessionStorage.setItem("sm-kunjungan","1");countEvent("kunjungan")}
+}catch(e){countEvent("kunjungan")}
+document.addEventListener("click",e=>{
+  const a=e.target.closest&&e.target.closest('a[href*="saweria.co"]');
+  if(a)countEvent("klik-saweria");
+},true);
 /* ============================================================
    DATA PROPERTI — format untuk mengisi P02/P03/P04 dari
    properti-0X.md + aset game/assets/p0X-*.jpg.
@@ -618,6 +636,7 @@ function fail(reason){
 }
 function finish(){if(!playing)return;playing=false;clearTimers();showSlip(true)}
 function showSlip(ok,reason){
+  countEvent((ok?"selesai-":"gagal-")+PROP.id);
   document.getElementById('tut').classList.add('hidden');
   document.getElementById('toast').classList.add('hidden');
   const bonus=recorded*PROP.bonusPerLaporan,potongan=wrong*PROP.potonganSalah;
@@ -731,6 +750,7 @@ function start(withTut){
   document.getElementById('failimg').classList.add('hidden');
   ['menu','brief','end','seriend'].forEach(id=>document.getElementById(id).classList.add('hidden'));
   hud();playing=true;startT=Date.now();render();wake();
+  countEvent("mulai-"+PROP.id);
   const el=document.documentElement;if(el.requestFullscreen)el.requestFullscreen({navigationUI:"hide"}).catch(()=>{});
   if(screen.orientation&&screen.orientation.lock)screen.orientation.lock('landscape').catch(()=>{});
   if(!rain){rain=new Audio(SFX+"hujan-seng.mp3");rain.loop=true;rain.volume=.14;rain.play().catch(()=>{})}
@@ -772,7 +792,7 @@ if('serviceWorker' in navigator&&location.protocol.startsWith('http')){
   navigator.serviceWorker.register('sw.js').then(r=>r.update()).catch(()=>{})}
 window.__game={get state(){return{playing,cam,nv,recorded,wrong,missed,lensCount,lastHitMs,active:[...active.values()].map(a=>a.f),lastLensFile,lensFiles:PROP.wajah,variants:CAMS.reduce((n,c)=>n+c.variants.length,0),property:PROP.id,progress:JSON.parse(JSON.stringify(progress)),menuVisible:!document.getElementById('menu').classList.contains('hidden'),unlockAll:UNLOCK_ALL,cepat:CEPAT}},
  switchCam,report,fail,finish,forceLens:lensScare,selectProperty,showMenu,showSeriesEnd,isUnlocked:id=>isUnlocked(PROPERTIES.find(p=>p.id===id)),canPlay:id=>canPlay(PROPERTIES.find(p=>p.id===id)),
- properties:PROPERTIES.map(p=>({id:p.id,nomor:p.nomor,nama:p.nama,kota:p.kota,tersedia:p.tersedia,gajiPokok:p.gajiPokok,bonusPerLaporan:p.bonusPerLaporan,potonganSalah:p.potonganSalah,cams:p.cams.length,variants:p.cams.reduce((n,c)=>n+c.variants.length,0),perCam:p.cams.map(c=>c.variants.length),wajah:p.wajah,gagal:p.gagal,supervisor:p.supervisor.length,intro:p.intro.teks,hook:p.hookBerikut,memo:p.memo})),
+ countEvent,properties:PROPERTIES.map(p=>({id:p.id,nomor:p.nomor,nama:p.nama,kota:p.kota,tersedia:p.tersedia,gajiPokok:p.gajiPokok,bonusPerLaporan:p.bonusPerLaporan,potonganSalah:p.potonganSalah,cams:p.cams.length,variants:p.cams.reduce((n,c)=>n+c.variants.length,0),perCam:p.cams.map(c=>c.variants.length),wajah:p.wajah,gagal:p.gagal,supervisor:p.supervisor.length,intro:p.intro.teks,hook:p.hookBerikut,memo:p.memo})),
  seedSelesaiUntukTes(id,gaji){const p=PROPERTIES.find(x=>x.id===id);if(!p)return false;
    progress[id]={selesai:true,gajiTerbaik:gaji||p.gajiPokok,terakhir:gaji||p.gajiPokok};saveProgress();renderMenu();return true},
  forceAnomaly(ci,idx){const v=CAMS[ci].variants[idx||0];const a={cam:ci,f:v.file,mode:v.mode,sosok:!!v.sosok};active.set(ci,a);if(ci===cam)render();return a.f}};
